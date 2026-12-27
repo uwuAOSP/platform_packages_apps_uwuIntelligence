@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The uwuAOSP Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.uwuaosp.intelligence">
+
+    <permission
+        android:name="org.uwuaosp.intelligence.permission.RECEIVE_UMS_COMPAT_EVENTS"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="android.permission.MANAGE_SMARTSPACE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="org.uwuaosp.intelligence.permission.RECEIVE_UMS_COMPAT_EVENTS" />
+
+    <application
+        android:name=".UwUIntelligenceApp"
+        android:allowBackup="false"
+        android:directBootAware="true"
+        android:label="@string/uwu_intelligence_app_name"
+        android:persistent="false"
+        android:supportsRtl="true">
+
+        <service
+            android:name=".service.aosp.UwUSmartspaceService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:permission="android.permission.MANAGE_SMARTSPACE">
+            <intent-filter>
+                <action android:name="android.service.smartspace.SmartspaceService" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The uwuAOSP Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="uwu_intelligence_app_name">UwU 智能服务</string>
+    <string name="uwu_smartspace_next_alarm">下次闹钟</string>
+    <string name="uwu_smartspace_dnd_active">勿扰模式</string>
+</resources>
