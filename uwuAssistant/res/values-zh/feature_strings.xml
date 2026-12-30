@@ -1,0 +1,73 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="feature_app_name">uwu 助手</string>
+    <string name="feature_replies_label">uwu 智能 · 微信回复与音乐控制</string>
+    <string name="feature_tasks_label">uwu 智能 · 应用操作</string>
+    <string name="feature_game_label">uwu 单人游戏助手</string>
+    <string name="app_service_description">在你发起的任务中，助手可读取所选应用的控件、点击、填写搜索框、滚动并核对结果。只有微信选人可能临时使用手势与窗口截图，画面仅在本机内存处理。发送消息需你确认。可点悬浮按钮停止。</string>
+    <string name="game_description">仅在手动启动后读取指定游戏窗口，将截图发送到所选模型，并自动点击或拖动。点击悬浮按钮可停止。</string>
+    <string name="feature_replay">重播</string>
+    <string name="feature_brand">uwu 智能</string>
+    <string name="feature_replay_hint">轻触重播 · 下滑关闭</string>
+    <string name="feature_camera_permission">需要相机权限才能拍照</string>
+    <string name="feature_camera_starting">正在启动相机</string>
+    <string name="feature_cancel">取消</string>
+    <string name="feature_camera_save">保存到相册</string>
+    <string name="feature_camera_busy">拍摄中</string>
+    <string name="feature_camera_timeout">拍摄超时，请重试</string>
+    <string name="feature_camera_empty">没有收到照片，请重试</string>
+    <string name="feature_camera_preview">已拍摄，取消将丢弃照片</string>
+    <string name="feature_camera_failed">拍摄失败，请重试</string>
+    <string name="feature_camera_unavailable">相机不可用，请检查权限或其他占用相机的应用</string>
+    <string name="feature_camera_saved">已保存到相册</string>
+    <string name="feature_camera_save_failed">保存失败，请检查存储空间</string>
+    <string name="feature_voice_unclear">没有听清，请再说一次或使用键盘语音输入</string>
+    <string name="feature_voice_no_language">系统缺少当前语言的语音模型，请使用键盘语音输入</string>
+    <string name="feature_voice_mic_access">请允许麦克风权限</string>
+    <string name="feature_voice_recognition_error">系统语音识别暂不可用（%1$d），可用键盘麦克风输入</string>
+    <string name="feature_voice_repeat">没有听清，请再说一次</string>
+    <string name="feature_voice_load_failed">离线语音组件加载失败，请使用键盘输入</string>
+    <string name="feature_voice_recognition_failed">离线语音识别失败，请检查麦克风和剩余空间</string>
+    <string name="feature_voice_service_unavailable">语音服务不可用，请使用键盘麦克风输入</string>
+    <string name="feature_voice_mic_required">需要麦克风权限才能使用语音输入</string>
+    <string name="feature_keyboard">键盘输入</string>
+    <string name="feature_stop_listening">停止聆听</string>
+    <string name="feature_voice_input">语音输入</string>
+    <string name="feature_voice_preparing">准备中…</string>
+    <string name="feature_voice_listening">正在听</string>
+    <string name="feature_voice_prompt">轻点说话</string>
+    <string name="feature_settings">设置</string>
+    <string name="feature_tts_unavailable">语音组件不可用</string>
+    <string name="feature_tts_failed">暂时无法朗读，请重试</string>
+    <string name="feature_game_enable">单人游戏托管 · 实验版</string>
+    <string name="feature_game_open_failed">无法启动，请回到游戏重新唤起</string>
+    <string name="feature_game_select">选择已进入的单人玩法</string>
+    <string name="feature_game_war">崩铁 · 货币战争</string>
+    <string name="feature_game_domain">原神 · 单人秘境</string>
+    <string name="feature_game_hollow">绝区零 · 零号空洞</string>
+    <string name="feature_game_consent">请在单人局内长按电源键唤起助手。启动后将向 %1$s 连续发送游戏截图，可能包含账号信息，消耗 API 额度。模型 %2$s 可能误判并自动操作。最长 20 分钟或 120 次请求，点悬浮按钮可随时停止。</string>
+    <string name="feature_game_accessibility">开启无障碍服务</string>
+    <string name="feature_game_accept">同意并启动</string>
+    <string name="feature_game_preview">只识别一次</string>
+    <string name="feature_game_window_changed">游戏窗口已变化，托管停止</string>
+    <string name="feature_game_stop">停止托管</string>
+    <string name="feature_game_fullscreen">请先打开所选游戏并进入全屏单人玩法</string>
+    <string name="feature_game_timeout">托管已超时</string>
+    <string name="feature_game_http_error">视觉请求失败，HTTP %1$d，已停止</string>
+    <string name="feature_game_vision_timeout">视觉模型响应超时，已停止</string>
+    <string name="feature_game_vision_error">托管停止，请检查游戏画面和视觉模型配置</string>
+    <string name="feature_game_stop_preview">停止识别</string>
+    <string name="feature_game_stop_step">停止 · %1$d</string>
+    <string name="feature_game_preview_detected">识别到%1$s，仅预览，未操作</string>
+    <string name="feature_game_preview_stopped">模型建议停止，未操作</string>
+    <string name="feature_game_invalid_response">无法核对模型响应，未操作</string>
+    <string name="feature_game_unsafe">未确认安全的单人局内动作，托管停止</string>
+    <string name="feature_game_no_progress">连续操作没有进展，托管停止</string>
+    <string name="feature_game_limit">已达 120 次请求，托管停止</string>
+    <plurals name="feature_camera_countdown">
+        <item quantity="other">%1$d 秒后拍摄</item>
+    </plurals>
+</resources>

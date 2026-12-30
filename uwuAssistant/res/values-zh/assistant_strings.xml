@@ -1,0 +1,126 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="assistant_dismiss">关闭助手</string>
+    <string name="assistant_settings_title">助手设置</string>
+    <string name="assistant_provider_info">需要模型回答时会发送问题和最近 6 轮普通对话。消息草稿、操作回执、日历和页面内容留在本机。天气查询会将指定城市发送给 Open-Meteo，分析时会向模型提供公开的气象或比价结果。</string>
+    <string name="assistant_api_url">接口地址（含 /v1）</string>
+    <string name="assistant_model_id">模型 ID</string>
+    <string name="assistant_keep_key">API Key · 留空保留</string>
+    <string name="assistant_api_key">API Key</string>
+    <string name="assistant_reset_provider">恢复 OpenCode Go</string>
+    <string name="assistant_key_removed">密钥已移除</string>
+    <string name="assistant_remove_key">移除密钥</string>
+    <string name="assistant_weather_voice">对话、天气与语音</string>
+    <string name="assistant_voice_first">长按电源键直接聆听</string>
+    <string name="assistant_auto_speak">自动朗读回答</string>
+    <string name="assistant_voice_sample">你好呀，我在听呢。今天想让我帮你做点什么？</string>
+    <string name="assistant_stop_sample">停止试听</string>
+    <string name="assistant_play_sample">试听轻甜女声</string>
+    <string name="assistant_city_hint">查到天气后，可以将该城市设为默认。无需定位权限。</string>
+    <string name="assistant_clear_city">清除默认城市 · %1$s</string>
+    <string name="assistant_auto_send">语音识别后自动提交</string>
+    <string name="assistant_voice_info">语音使用本机识别。开启自动提交后，常用指令优先在本机处理，其他问题可能发给所选模型。操作手机前需解锁。</string>
+    <string name="assistant_app_actions">应用操作</string>
+    <string name="assistant_auto_confirm">直接执行已授权操作</string>
+    <string name="assistant_auto_confirm_info">解锁后，明确且已授权的本地指令可直接执行。新操作需要授权，发送消息始终需要确认。</string>
+    <string name="assistant_app_actions_info">执行时只核对指定应用。仅在微信选人时可能临时截取窗口，画面在本机处理，不保存或上传。可随时点悬浮按钮停止。登录和付款需你亲自操作。</string>
+    <string name="assistant_enable_actions">开启应用操作</string>
+    <string name="assistant_manage_actions">应用操作已开启 · 管理</string>
+    <string name="assistant_notification_info">通知访问为可选权限。开启后，助手可读取通知，在本机匹配微信单聊，并可控制网易云音乐的播放。通知内容不会上传给模型。无法核对时会停下。</string>
+    <string name="assistant_notification_help">请在系统设置中搜索“通知使用权”。</string>
+    <string name="assistant_manage_notifications">管理通知访问</string>
+    <string name="assistant_activation">系统唤醒</string>
+    <string name="assistant_preview_light">预览唤醒光效</string>
+    <string name="assistant_default_help">请在系统设置 → 默认应用中选择 uwu 助手</string>
+    <string name="assistant_set_default">设为默认数字助理</string>
+    <string name="assistant_already_default">uwu 助手已是默认数字助理</string>
+    <string name="assistant_power_help">长按电源键呼出助手，电源键 + 音量上键打开关机菜单。</string>
+    <string name="assistant_power_enabled">已启用长按唤醒</string>
+    <string name="assistant_power_gestures">请在系统手势设置中开启</string>
+    <string name="assistant_enable_power">启用长按电源键唤醒</string>
+    <string name="assistant_cancel">取消</string>
+    <string name="assistant_save_error">请检查 HTTPS 地址、模型和密钥。更换地址需重新输入密钥。</string>
+    <string name="assistant_save">保存并开始</string>
+    <string name="assistant_previous_cancelled">上次未确认的操作已取消</string>
+    <string name="assistant_searching_music">正在查询网易云公开曲目…</string>
+    <string name="assistant_no_tracks">没有找到相关曲目，试试换个歌名或歌手。</string>
+    <string name="assistant_track_no_exact">没有完全匹配的版本。可从相关结果打开官网详情。</string>
+    <string name="assistant_track_exact">第一首匹配你的要求。可打开官网详情，尚未播放。</string>
+    <string name="assistant_track_multiple">有多个匹配版本，请选择。尚未播放。</string>
+    <string name="assistant_track_results">找到 %1$d 首相关歌曲。点击查看详情，或说“打开第二首”。</string>
+    <string name="assistant_track_history">网易云游客搜索结果，共 %1$d 首。%2$s</string>
+    <string name="assistant_track_error">网易云游客搜索暂时不可用，请检查网络后重试。</string>
+    <string name="assistant_checking_prices">正在核对当当公开标价…</string>
+    <string name="assistant_price_stopped">比价已停止</string>
+    <string name="assistant_price_history">当当游客比价结果，展示 %1$d 件。%2$s</string>
+    <string name="assistant_price_error">无法核对当当标价，请检查网络后重试。</string>
+    <string name="assistant_requested">已请求：%1$s</string>
+    <string name="assistant_action_error">系统无法执行这个操作，请检查应用和权限。</string>
+    <string name="assistant_understanding">正在理解你的问题…</string>
+    <string name="assistant_processing">正在处理…</string>
+    <string name="assistant_retrying">模型响应超时，正在重试一次…</string>
+    <string name="assistant_answering">正在回答…</string>
+    <string name="assistant_request_stopped">请求已停止</string>
+    <string name="assistant_unlock_command">解锁后可以继续这条指令</string>
+    <string name="assistant_local_fallback">模型未能处理这次请求，已使用本地识别。</string>
+    <string name="assistant_product_invalid">没有可用的商品序号，请重新比价。</string>
+    <string name="assistant_track_invalid">当前没有这个序号，请重新搜索歌曲。</string>
+    <string name="assistant_checking_app">正在检查应用…</string>
+    <string name="assistant_choose_city">想查哪个城市？输入城市名，或从上方选择。天气数据来自 Open-Meteo。</string>
+    <string name="assistant_checking_weather">正在查询%1$s天气…</string>
+    <string name="assistant_weather_advice">正在结合预报整理建议…</string>
+    <string name="assistant_unknown_city">没有找到「%1$s」。请直接输入城市名，例如“杭州”，或从上方选择。</string>
+    <string name="assistant_weather_error">暂时无法获取最新天气，请检查网络并重试。</string>
+    <string name="assistant_missing_key">请在设置中填写 API Key 后继续聊天。天气和本地指令可以直接使用。</string>
+    <string name="assistant_model_timeout">模型响应超时，请稍后重试。</string>
+    <string name="assistant_partial_timeout">%1$s\n\n连接超时，回答未完成。</string>
+    <string name="assistant_provider_error">服务返回 HTTP %1$d，请检查密钥、模型和额度。</string>
+    <string name="assistant_invalid_action">模型返回的操作参数不完整，请换个说法。</string>
+    <string name="assistant_request_error">请求失败，请检查网络、接口地址和密钥。</string>
+    <string name="assistant_locked_chat">锁屏问答</string>
+    <string name="assistant_title">uwu 智能</string>
+    <string name="assistant_new_chat">新对话</string>
+    <string name="assistant_settings">设置</string>
+    <string name="assistant_close">关闭</string>
+    <string name="assistant_hide_history">收起对话</string>
+    <string name="assistant_show_history">查看对话</string>
+    <string name="assistant_change_city">换个城市</string>
+    <string name="assistant_stopped">已停止</string>
+    <string name="assistant_partial_stopped">%1$s\n\n已停止</string>
+    <string name="assistant_stop">停止</string>
+    <string name="assistant_unlock_first">请先解锁，再继续操作。</string>
+    <string name="assistant_cancelled">已取消</string>
+    <string name="assistant_unlock">解锁手机</string>
+    <string name="assistant_game_cancelled">未启动托管</string>
+    <string name="assistant_guest_query">在网易云搜索「%1$s」</string>
+    <string name="assistant_guest_info">未安装网易云音乐。确认后仅将搜索词发给网易云官网，游客模式可查曲目和打开详情，无法控制播放。</string>
+    <string name="assistant_action_cancelled">已取消：%1$s</string>
+    <string name="assistant_confirm">确认执行</string>
+    <string name="assistant_guest_search">游客搜索</string>
+    <string name="assistant_offer_details">%1$s  ·  当当商品详情</string>
+    <string name="assistant_offers_expired">比价结果已过期，请重新查询。</string>
+    <string name="assistant_open_offer">打开第%1$d件商品</string>
+    <string name="assistant_open_track">打开第%1$d首</string>
+    <string name="assistant_remove_default">默认城市 · %1$s（清除）</string>
+    <string name="assistant_set_city">设为默认城市 · %1$s</string>
+    <string name="assistant_stop_reading">停止朗读</string>
+    <string name="assistant_read_aloud">朗读</string>
+    <string name="assistant_city_placeholder">输入城市名</string>
+    <string name="assistant_question_placeholder">输入问题或指令</string>
+    <string name="assistant_voice_input">语音输入</string>
+    <string name="assistant_send">发送</string>
+
+    <string name="assistant_numbered_title">%1$d. %2$s</string>
+
+    <string-array name="assistant_suggested_cities">
+        <item>北京</item>
+        <item>上海</item>
+        <item>广州</item>
+        <item>深圳</item>
+        <item>杭州</item>
+        <item>成都</item>
+    </string-array>
+</resources>

@@ -1,0 +1,71 @@
+//
+// SPDX-FileCopyrightText: The uwuAOSP Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "uwuAssistant",
+    manifest: "AndroidManifest.xml",
+    srcs: [
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+    asset_dirs: ["assets"],
+    // Avoid inflating the streaming encoder on the first voice request.
+    aaptflags: ["-0", "onnx"],
+    compile_multilib: "64",
+    use_embedded_native_libs: true,
+    jni_libs: ["libsherpa-onnx-jni"],
+    optimize: { proguard_flags_files: ["voice/keep.flags"] },
+
+    platform_apis: true,
+    system_ext_specific: true,
+    certificate: "platform",
+    privileged: true,
+
+    required: ["privapp_uwu_assistant"],
+    static_libs: [
+        "uwu-sherpa-java",
+        "jsoup",
+        "androidx.activity_activity",
+        "androidx.activity_activity-compose",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.core_core-ktx",
+        "kotlin-stdlib",
+        "kotlinx_coroutines",
+        "kotlinx_coroutines_android",
+    ],
+
+    kotlincflags: ["-Xjvm-default=all"],
+}
+
+prebuilt_etc {
+    name: "privapp_uwu_assistant",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp_uwu_assistant.xml",
+    filename_from_src: true,
+}
+
+java_import {
+    name: "uwu-sherpa-java",
+    jars: ["voice/sherpa.jar"],
+    sdk_version: "current",
+}
+
+cc_prebuilt_library_shared {
+    name: "libsherpa-onnx-jni",
+    system_ext_specific: true,
+    compile_multilib: "64",
+    arch: {
+        arm64: { srcs: ["voice/libsherpa-onnx-jni.so"] },
+        x86_64: { enabled: false },
+    },
+    strip: { none: true },
+    shared_libs: ["libandroid", "liblog"],
+    stl: "none",
+}

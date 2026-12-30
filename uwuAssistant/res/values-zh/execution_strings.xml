@@ -1,0 +1,56 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="access_launch">打开应用</string>
+    <string name="access_settings">打开设置页面</string>
+    <string name="access_volume">调节媒体音量</string>
+    <string name="access_light">控制手电筒</string>
+    <string name="access_media">控制媒体播放</string>
+    <string name="access_alarm">设置闹钟</string>
+    <string name="access_timer">启动计时器</string>
+    <string name="access_search">搜索</string>
+    <string name="access_read">在本机读取可见结果</string>
+    <string name="access_navigate">操作页面控件</string>
+    <string name="access_input">填写搜索框</string>
+    <string name="access_calculate">计算</string>
+    <string name="access_review">每次确认</string>
+    <string name="access_device">本机</string>
+    <string name="access_scoped">%1$s · %2$s</string>
+    <string name="access_empty">还没有长期授权，可在执行任务时按需授权。</string>
+    <string name="access_revoke">撤销</string>
+    <string name="access_remember">始终允许%1$s</string>
+    <string name="access_once">仅允许本次</string>
+    <string name="access_and_run">授权并执行</string>
+    <string name="access_checking">正在核对应用和授权…</string>
+    <string name="access_changed">应用或授权已变化，请重新核对任务。</string>
+    <string name="access_once_info">未勾选的操作仅限本次任务。</string>
+    <string name="exec_confirmed">已核实 · %1$s</string>
+    <string name="exec_unverified">已请求%1$s，请在应用中核对结果。</string>
+    <string name="exec_handoff">请先核对上一步结果再继续，助手不会重复执行该操作。</string>
+    <string name="exec_cancelled">任务已取消，已完成的操作保留。</string>
+    <string name="exec_title">%1$s · %2$s</string>
+    <string name="exec_changed">当前页面已变化，已暂停，不会自动重试。</string>
+    <string name="exec_browser">打开网页版</string>
+    <string name="exec_browser_hint">没有可用的应用，是否改用浏览器搜索网页版？</string>
+    <string name="screen_calculate">使用%2$s计算 %1$s</string>
+    <string name="screen_result">计算器结果已核实 · %1$s</string>
+    <string name="screen_tab">打开%1$s的计时器页面</string>
+    <string name="screen_tap">在%1$s中点击“%2$s”</string>
+    <string name="screen_input">在%1$s的搜索框输入“%2$s”</string>
+    <string name="screen_scroll">在%1$s中向下滚动</string>
+    <string name="screen_up">在%1$s中向上滚动</string>
+    <string name="screen_back">在%1$s中返回上一页</string>
+    <string name="screen_read">读取%1$s中可见的结果</string>
+    <string name="screen_empty">没有找到可以核实的结果，请在应用内继续。</string>
+    <string name="screen_ambiguous">有多个匹配的控件，请在应用中选择。</string>
+    <string name="screen_untouched">输入框中已有内容，已保留原文。</string>
+    <string name="screen_denied">此页面或控件需要你亲自确认，请在应用中接管。</string>
+    <string name="screen_stop">停止 · 正在操作应用</string>
+    <string name="screen_limit">无法核对下一步，已停止操作。</string>
+    <string name="screen_web_results">%1$s中可见的结果</string>
+    <string name="screen_search_read">搜索“%1$s”并读取可见结果</string>
+    <string name="screen_detail">仅检查选定应用，页面内容保留在本机。</string>
+    <string name="private_clarify">这条请求可能包含私人信息。请明确应用、收件人和正文，或在原应用中处理。没有将内容发给模型。</string>
+</resources>

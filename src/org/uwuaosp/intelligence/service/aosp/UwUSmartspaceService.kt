@@ -19,6 +19,7 @@ import android.util.Log
 import org.uwuaosp.intelligence.UwUIntelligenceApp
 import org.uwuaosp.intelligence.core.model.LiveActivity
 import org.uwuaosp.intelligence.core.store.LiveActivityStore
+import org.uwuaosp.intelligence.features.smartspace.AssistantCardProvider
 import org.uwuaosp.intelligence.features.smartspace.SmartspaceAggregator
 import java.util.concurrent.ConcurrentHashMap
 
@@ -36,6 +37,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 UwUIntelligenceApp.instance.eventLog.record(TAG, "Signal: ${intent.action}")
+                AssistantCardProvider.requestRefresh()
                 pushAllSessions()
             }
         }
@@ -45,11 +47,15 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
         val app = UwUIntelligenceApp.instance
         aggregator = SmartspaceAggregator(this, app.activityStore, app.featureFlags)
         app.activityStore.addListener(this)
+        AssistantCardProvider.requestRefresh()
 
         val filter =
             IntentFilter().apply {
                 addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
                 addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
+                addAction(Intent.ACTION_USER_UNLOCKED)
+                addAction(Intent.ACTION_USER_PRESENT)
+                addAction(Intent.ACTION_SCREEN_OFF)
                 addAction(Intent.ACTION_TIME_CHANGED)
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
             }

@@ -1,0 +1,126 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="assistant_dismiss">Dismiss assistant</string>
+    <string name="assistant_settings_title">Assistant settings</string>
+    <string name="assistant_provider_info">Your model receives questions that need it and up to six recent public exchanges. Message drafts, device receipts, calendar entries and screen contents stay local. Weather searches send the selected city to Open-Meteo. Analysis can use public weather and price results.</string>
+    <string name="assistant_api_url">API endpoint (include /v1)</string>
+    <string name="assistant_model_id">Model ID</string>
+    <string name="assistant_keep_key">API key (leave blank to keep)</string>
+    <string name="assistant_api_key">API key</string>
+    <string name="assistant_reset_provider">Restore OpenCode Go</string>
+    <string name="assistant_key_removed">API key removed</string>
+    <string name="assistant_remove_key">Remove key</string>
+    <string name="assistant_weather_voice">Chat, weather and voice</string>
+    <string name="assistant_voice_first">Start listening when I hold the power button</string>
+    <string name="assistant_auto_speak">Read answers aloud</string>
+    <string name="assistant_voice_sample">Hi, I’m listening. What can I help you with today?</string>
+    <string name="assistant_stop_sample">Stop preview</string>
+    <string name="assistant_play_sample">Preview voice</string>
+    <string name="assistant_city_hint">After checking the weather, you can set that city as your default. No location permission needed.</string>
+    <string name="assistant_clear_city">Clear default city · %1$s</string>
+    <string name="assistant_auto_send">Submit speech automatically</string>
+    <string name="assistant_voice_info">Speech uses on-device recognition. When automatic submission is on, common commands are handled locally. Other questions may be sent to your model. Unlock before taking actions.</string>
+    <string name="assistant_app_actions">App actions</string>
+    <string name="assistant_auto_confirm">Run authorized actions</string>
+    <string name="assistant_auto_confirm_info">When unlocked, run unambiguous local commands you have allowed. New actions need approval. Always review messages before sending.</string>
+    <string name="assistant_app_actions_info">Inspect the selected app while a task is running. Only WeChat contact selection may use a temporary on-device screenshot. Stop at any time with the floating button. Login and payments require you.</string>
+    <string name="assistant_enable_actions">Enable app actions</string>
+    <string name="assistant_manage_actions">App actions enabled · Manage</string>
+    <string name="assistant_notification_info">Notification access is optional. It lets the assistant read notifications to match individual WeChat chats on this device and control NetEase Cloud Music playback. Notification contents are never sent to the model. The assistant stops if it cannot verify a match.</string>
+    <string name="assistant_notification_help">Search for “Notification access” in Settings.</string>
+    <string name="assistant_manage_notifications">Manage notification access</string>
+    <string name="assistant_activation">Launch assistant</string>
+    <string name="assistant_preview_light">Preview light effect</string>
+    <string name="assistant_default_help">Choose uwu Assistant in Settings → Default apps.</string>
+    <string name="assistant_set_default">Set as default digital assistant</string>
+    <string name="assistant_already_default">uwu Assistant is your default digital assistant</string>
+    <string name="assistant_power_help">Hold the power button to open the assistant. Press Power and Volume Up together for the power menu.</string>
+    <string name="assistant_power_enabled">Power button shortcut enabled</string>
+    <string name="assistant_power_gestures">Enable the shortcut in the system gesture settings.</string>
+    <string name="assistant_enable_power">Launch with the power button</string>
+    <string name="assistant_cancel">Cancel</string>
+    <string name="assistant_save_error">Check the HTTPS endpoint, model, and API key. Enter the key again if you changed the endpoint.</string>
+    <string name="assistant_save">Save and start</string>
+    <string name="assistant_previous_cancelled">Previous unconfirmed action canceled</string>
+    <string name="assistant_searching_music">Searching the NetEase Cloud Music catalog…</string>
+    <string name="assistant_no_tracks">No matches found. Try another title or artist.</string>
+    <string name="assistant_track_no_exact">No exact match. Tap a related result to see details on the official site.</string>
+    <string name="assistant_track_exact">The first track matches. Tap it for details on the official site. Playback hasn’t started.</string>
+    <string name="assistant_track_multiple">Several versions match. Choose one to see details. Playback hasn’t started.</string>
+    <string name="assistant_track_results">Matches found: %1$d. Tap a track for details or say “Open the second track.”</string>
+    <string name="assistant_track_history">NetEase Cloud Music guest search (%1$d). %2$s</string>
+    <string name="assistant_track_error">Guest search is unavailable. Check your connection and try again.</string>
+    <string name="assistant_checking_prices">Checking prices on Dangdang…</string>
+    <string name="assistant_price_stopped">Price comparison stopped</string>
+    <string name="assistant_price_history">Dangdang guest price comparison (%1$d shown). %2$s</string>
+    <string name="assistant_price_error">Couldn’t check Dangdang prices. Check your connection and try again.</string>
+    <string name="assistant_requested">Requested: %1$s</string>
+    <string name="assistant_action_error">Couldn’t perform this action. Check the app and its permissions.</string>
+    <string name="assistant_understanding">Reading your question…</string>
+    <string name="assistant_processing">Processing…</string>
+    <string name="assistant_retrying">The model timed out. Trying once more…</string>
+    <string name="assistant_answering">Answering…</string>
+    <string name="assistant_request_stopped">Request stopped</string>
+    <string name="assistant_unlock_command">Unlock to continue with this command</string>
+    <string name="assistant_local_fallback">The model couldn’t handle this request. The assistant processed it on this device.</string>
+    <string name="assistant_product_invalid">That item is unavailable. Compare prices again.</string>
+    <string name="assistant_track_invalid">That track number is unavailable. Search again.</string>
+    <string name="assistant_checking_app">Checking app…</string>
+    <string name="assistant_choose_city">Which city? Enter a name or choose one above. Forecasts provided by Open-Meteo.</string>
+    <string name="assistant_checking_weather">Checking the weather in %1$s…</string>
+    <string name="assistant_weather_advice">Preparing suggestions based on the forecast…</string>
+    <string name="assistant_unknown_city">Couldn’t find “%1$s”. Enter a city name, such as Hangzhou, or choose one above.</string>
+    <string name="assistant_weather_error">Couldn’t get the latest weather. Check your connection and try again.</string>
+    <string name="assistant_missing_key">Add an API key in settings to chat. Weather and local commands are already available.</string>
+    <string name="assistant_model_timeout">The model timed out. Try again later.</string>
+    <string name="assistant_partial_timeout">%1$s\n\nThe connection timed out before the answer was complete.</string>
+    <string name="assistant_provider_error">The service returned HTTP %1$d. Check your API key, model, and quota.</string>
+    <string name="assistant_invalid_action">The model returned incomplete action details. Try rephrasing your request.</string>
+    <string name="assistant_request_error">Request failed. Check your connection, API endpoint, and key.</string>
+    <string name="assistant_locked_chat">Lock screen chat</string>
+    <string name="assistant_title">uwu Intelligence</string>
+    <string name="assistant_new_chat">New chat</string>
+    <string name="assistant_settings">Settings</string>
+    <string name="assistant_close">Close</string>
+    <string name="assistant_hide_history">Hide chat history</string>
+    <string name="assistant_show_history">Show chat history</string>
+    <string name="assistant_change_city">Change city</string>
+    <string name="assistant_stopped">Stopped</string>
+    <string name="assistant_partial_stopped">%1$s\n\nStopped</string>
+    <string name="assistant_stop">Stop</string>
+    <string name="assistant_unlock_first">Unlock your phone to continue.</string>
+    <string name="assistant_cancelled">Canceled</string>
+    <string name="assistant_unlock">Unlock phone</string>
+    <string name="assistant_game_cancelled">Game assistance didn’t start</string>
+    <string name="assistant_guest_query">Search NetEase Cloud Music for “%1$s”</string>
+    <string name="assistant_guest_info">NetEase Cloud Music isn’t installed. If you confirm, only your search terms will be sent to the official site. Guests can search and view track details but cannot control playback.</string>
+    <string name="assistant_action_cancelled">Canceled: %1$s</string>
+    <string name="assistant_confirm">Confirm</string>
+    <string name="assistant_guest_search">Search as guest</string>
+    <string name="assistant_offer_details">%1$s · View on Dangdang</string>
+    <string name="assistant_offers_expired">These prices have expired. Compare prices again.</string>
+    <string name="assistant_open_offer">Open item %1$d</string>
+    <string name="assistant_open_track">Open track %1$d</string>
+    <string name="assistant_remove_default">Clear default city · %1$s</string>
+    <string name="assistant_set_city">Set as default city · %1$s</string>
+    <string name="assistant_stop_reading">Stop reading</string>
+    <string name="assistant_read_aloud">Read aloud</string>
+    <string name="assistant_city_placeholder">Enter a city</string>
+    <string name="assistant_question_placeholder">Ask a question or give a command</string>
+    <string name="assistant_voice_input">Voice input</string>
+    <string name="assistant_send">Send</string>
+
+    <string name="assistant_numbered_title">%1$d. %2$s</string>
+
+    <string-array name="assistant_suggested_cities">
+        <item>Beijing</item>
+        <item>Shanghai</item>
+        <item>Guangzhou</item>
+        <item>Shenzhen</item>
+        <item>Hangzhou</item>
+        <item>Chengdu</item>
+    </string-array>
+</resources>

@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The uwuAOSP Project
+# SPDX-License-Identifier: Apache-2.0
+#
+/assets/melo/model.onnx
+/assets/zipformer/encoder.int8.onnx
+/.voice-model.*

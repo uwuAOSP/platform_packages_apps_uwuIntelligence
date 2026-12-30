@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: The uwuAOSP Project
+# SPDX-License-Identifier: Apache-2.0
+voice/models/*.gz.part* binary
+assets/zipformer/tokens.txt -text whitespace=cr-at-eol

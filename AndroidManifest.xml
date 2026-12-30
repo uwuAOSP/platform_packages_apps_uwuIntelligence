@@ -16,6 +16,17 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="org.uwuaosp.intelligence.permission.RECEIVE_UMS_COMPAT_EVENTS" />
 
+    <uses-permission android:name="org.uwuaosp.assistant.permission.READ_ASSISTANT_CARDS" />
+
+    <queries>
+        <package android:name="org.uwuaosp.assistant" />
+        <package android:name="com.android.launcher3" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
     <application
         android:name=".UwUIntelligenceApp"
         android:allowBackup="false"
@@ -24,6 +35,14 @@
         android:label="@string/uwu_intelligence_app_name"
         android:persistent="false"
         android:supportsRtl="true">
+
+        <provider
+            android:name=".features.smartspace.AssistantCardProvider"
+            android:authorities="org.uwuaosp.intelligence.assistant"
+            android:directBootAware="false"
+            android:exported="true"
+            android:readPermission="android.permission.BIND_APPWIDGET"
+            android:writePermission="org.uwuaosp.assistant.permission.READ_ASSISTANT_CARDS" />
 
         <service
             android:name=".service.aosp.UwUSmartspaceService"

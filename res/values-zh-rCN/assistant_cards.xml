@@ -1,0 +1,16 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="uwu_card_assistant_open">在 uwu 助手中查看详情</string>
+    <string name="uwu_card_assistant_task">有任务待处理</string>
+    <string name="uwu_card_assistant_resume">回到 uwu 助手</string>
+    <string name="uwu_card_assistant_calendar">日程提醒</string>
+    <string name="uwu_card_assistant_time">提醒时间到了</string>
+    <string name="uwu_card_assistant_rain">降雨概率达到提醒条件</string>
+    <string name="uwu_card_assistant_heat">气温达到提醒条件</string>
+    <string name="uwu_card_assistant_change">今明温差提醒</string>
+    <string name="uwu_card_assistant_inbox">有新的通知摘要</string>
+    <string name="uwu_card_assistant_unavailable">有未能按时检查的提醒</string>
+</resources>

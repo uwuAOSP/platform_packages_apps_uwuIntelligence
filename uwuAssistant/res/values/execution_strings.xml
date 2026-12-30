@@ -1,0 +1,56 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="access_launch">Open app</string>
+    <string name="access_settings">Open settings pages</string>
+    <string name="access_volume">Adjust media volume</string>
+    <string name="access_light">Control flashlight</string>
+    <string name="access_media">Control playback</string>
+    <string name="access_alarm">Set alarms</string>
+    <string name="access_timer">Start timers</string>
+    <string name="access_search">Search</string>
+    <string name="access_read">Read visible results locally</string>
+    <string name="access_navigate">Navigate visible controls</string>
+    <string name="access_input">Fill in a search field</string>
+    <string name="access_calculate">Calculate</string>
+    <string name="access_review">Review each time</string>
+    <string name="access_device">This device</string>
+    <string name="access_scoped">%1$s · %2$s</string>
+    <string name="access_empty">No saved permissions. Approve actions as you go.</string>
+    <string name="access_revoke">Revoke</string>
+    <string name="access_remember">Always allow %1$s</string>
+    <string name="access_once">Allow once</string>
+    <string name="access_and_run">Allow and run</string>
+    <string name="access_checking">Checking apps and permissions…</string>
+    <string name="access_changed">The app or its permissions changed. Please review this task again.</string>
+    <string name="access_once_info">Unchecked actions are allowed for this task only.</string>
+    <string name="exec_confirmed">Verified · %1$s</string>
+    <string name="exec_unverified">Requested %1$s. Check the result in the app.</string>
+    <string name="exec_handoff">Review the last action before continuing. It will not be repeated.</string>
+    <string name="exec_cancelled">Task cancelled. Completed steps were kept.</string>
+    <string name="exec_title">%1$s · %2$s</string>
+    <string name="exec_changed">The active page changed. Paused without retrying.</string>
+    <string name="exec_browser">Open web version</string>
+    <string name="exec_browser_hint">This app is unavailable. Search the website in your browser instead?</string>
+    <string name="screen_calculate">Calculate %1$s in %2$s</string>
+    <string name="screen_result">Verified calculator result · %1$s</string>
+    <string name="screen_tab">Open the timer tab in %1$s</string>
+    <string name="screen_tap">In %1$s, tap “%2$s”</string>
+    <string name="screen_input">In %1$s, enter “%2$s” in search</string>
+    <string name="screen_scroll">In %1$s, scroll down</string>
+    <string name="screen_up">In %1$s, scroll up</string>
+    <string name="screen_back">Go back in %1$s</string>
+    <string name="screen_read">Read visible results in %1$s</string>
+    <string name="screen_empty">No results I can verify. Continue in the app.</string>
+    <string name="screen_ambiguous">More than one matching control. Please choose in the app.</string>
+    <string name="screen_untouched">There is already input in this field. I left it unchanged.</string>
+    <string name="screen_denied">This page or control needs your attention. Take over in the app.</string>
+    <string name="screen_stop">Stop · Working in app</string>
+    <string name="screen_limit">Unable to check the next step. I stopped here.</string>
+    <string name="screen_web_results">Visible results from %1$s</string>
+    <string name="screen_search_read">Search for “%1$s” and read the visible results</string>
+    <string name="screen_detail">Only the selected app is inspected. Screen contents stay on this device.</string>
+    <string name="private_clarify">This request may include private information. Specify the app, recipient and message, or use the original app. Nothing was shared with the model.</string>
+</resources>
