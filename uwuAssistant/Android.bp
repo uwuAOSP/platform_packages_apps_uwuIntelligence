@@ -11,7 +11,7 @@ android_app {
     ],
     resource_dirs: ["res"],
     // An ignored model from an older checkout can remain under assets/melo.
-    asset_dirs: ["assets/zipformer"],
+    asset_dirs: ["assets/zipformer", "assets/vision"],
     // Map the models directly from the APK when opening inference sessions.
     aaptflags: ["-0", "onnx"],
     compile_multilib: "64",
@@ -19,6 +19,7 @@ android_app {
     jni_libs: [
         "libsherpa-onnx-jni",
         "libonnxruntime",
+        "libonnxruntime4j_jni",
     ],
     optimize: { proguard_flags_files: ["voice/keep.flags"] },
 
@@ -30,6 +31,7 @@ android_app {
     required: ["privapp_uwu_assistant"],
     static_libs: [
         "sherpa-onnx-android",
+        "onnxruntime-android",
         "jsoup",
         "androidx.activity_activity",
         "androidx.activity_activity-compose",

@@ -1,0 +1,32 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="capture_active">正在获取一帧屏幕供你圈选</string>
+    <string name="capture_failed">没有截到页面内容。请等页面显示后再试，或从相册选图。部分应用会限制截屏。</string>
+    <string name="capture_retry">重新截屏</string>
+    <string name="vision_failed">无法读取这张图，请换一张重试。</string>
+    <string name="vision_shutter">@string/tool_photo</string>
+    <string name="vision_shutter_hint">对准物体后点「拍照识物」，照片不会存入相册。</string>
+    <string name="vision_draw">用手指圈出想识别的区域，内容会在本机识别。</string>
+    <string name="vision_title">识图识物</string>
+    <string name="vision_too_small">选区太小，请围绕目标重新画一圈。</string>
+    <string name="vision_whole">在本机识别整张图</string>
+    <string name="vision_selection">已选图像</string>
+    <string name="vision_redraw">重新圈选</string>
+    <string name="vision_ask">联网追问</string>
+    <string name="vision_online">视觉模型回答</string>
+    <string name="vision_local">本机识别结果</string>
+    <string name="vision_candidates">可能是%1$s</string>
+    <string name="vision_truncated">已识别前 24 个文字区域，圈选更小范围可继续识别。</string>
+    <string name="vision_unknown">没有识别出明确结果，试着单独圈出一个物体或一行文字。</string>
+    <string name="vision_model_error">部分本机识别失败，请缩小选区重试。</string>
+    <string name="vision_off">如需联网追问，请在助手设置中填写视觉模型 ID。</string>
+    <string name="vision_default">图中是什么？</string>
+    <string name="vision_network_error">联网识图失败，请确认模型支持图片输入，并检查网络和密钥。</string>
+    <string name="vision_confirm">确认要发送的内容</string>
+    <string name="vision_destination">只将这张预览图和本次问题发送到 %1$s，使用模型 %2$s。请先检查图中是否含有隐私信息。</string>
+    <string name="vision_question">问题</string>
+    <string name="vision_send">仅发送这一次</string>
+</resources>

@@ -3,3 +3,4 @@
 -keep class com.k2fsa.sherpa.onnx.Online** { *; }
 -keep class com.k2fsa.sherpa.onnx.**Config { *; }
 -keep class com.k2fsa.sherpa.onnx.EndpointRule { *; }
+-keep class ai.onnxruntime.** { *; }

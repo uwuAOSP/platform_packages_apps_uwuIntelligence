@@ -28,6 +28,25 @@ internal const val GO = "https://opencode.ai/inference/go/v1"
 internal const val MODEL = "deepseek-v4.1-flash"
 private const val ALIAS = "assistant-provider"
 
+internal data class VisualTarget(val base: String, val model: String)
+
+internal fun visionMessages(question: String, preview: ByteArray): JSONArray {
+    val image = "data:image/jpeg;base64," + Base64.encodeToString(preview, Base64.NO_WRAP)
+    val content =
+        JSONArray()
+            .put(JSONObject().put("type", "text").put("text", question))
+            .put(
+                JSONObject()
+                    .put("type", "image_url")
+                    .put("image_url", JSONObject().put("url", image))
+            )
+    return JSONArray()
+        .put(
+            JSONObject().put("role", "system").put("content", assistantText(R.string.vision_prompt))
+        )
+        .put(JSONObject().put("role", "user").put("content", content))
+}
+
 internal class Provider(context: Context) {
     private val prefs = context.getSharedPreferences("provider", Context.MODE_PRIVATE)
     val url
@@ -35,6 +54,12 @@ internal class Provider(context: Context) {
 
     val model
         get() = prefs.getString("model", null) ?: MODEL
+
+    val visionModel
+        get() = prefs.getString("vision_model", "").orEmpty()
+
+    val visualTarget
+        get() = if (configured && visionModel.isNotBlank()) VisualTarget(url, visionModel) else null
 
     val configured
         get() = prefs.contains("token")
@@ -56,7 +81,26 @@ internal class Provider(context: Context) {
             }
     }
 
-    fun save(base: String, name: String, token: String) {
+    private fun seal(origin: String, token: String): String {
+        require(token.isNotBlank() && token.all { it.code in 33..126 })
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, key())
+        cipher.updateAAD(origin.toByteArray())
+        return Base64.encodeToString(
+            cipher.iv + cipher.doFinal(token.toByteArray()),
+            Base64.NO_WRAP,
+        )
+    }
+
+    private fun secret(field: String, origin: String): String {
+        val data = Base64.decode(checkNotNull(prefs.getString(field, null)), Base64.NO_WRAP)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, data, 0, 12))
+        cipher.updateAAD(origin.toByteArray())
+        return String(cipher.doFinal(data, 12, data.size - 12), Charsets.UTF_8)
+    }
+
+    fun save(base: String, name: String, token: String, vision: String) {
         val uri = URI(base)
         require(
             uri.scheme == "https" &&
@@ -65,24 +109,40 @@ internal class Provider(context: Context) {
                 uri.query == null &&
                 uri.fragment == null
         )
-        require(name.isNotBlank() && token.all { it.code in 33..126 })
+        require(name.isNotBlank() && vision.length <= 256 && vision.none { it.isISOControl() })
         val edit = prefs.edit()
         if (token.isNotEmpty()) {
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.ENCRYPT_MODE, key())
-            cipher.updateAAD(base.toByteArray())
-            edit.putString(
-                "token",
-                Base64.encodeToString(
-                    cipher.iv + cipher.doFinal(token.toByteArray()),
-                    Base64.NO_WRAP,
-                ),
-            )
+            edit.putString("token", seal(base, token))
         } else require(configured && base == url)
-        check(edit.putString("url", base).putString("model", name).commit())
+        check(
+            edit
+                .putString("url", base)
+                .putString("model", name)
+                .putString("vision_model", vision)
+                .commit()
+        )
     }
 
-    fun clear() = prefs.edit().remove("token").apply()
+    fun clear() = prefs.edit().remove("token").remove("vision_model").apply()
+
+    // This separate, one-turn request deliberately has no history, tools or routing decoder.
+    fun describeSelection(
+        target: VisualTarget,
+        question: String,
+        preview: ByteArray,
+        call: RequestCall,
+    ): String {
+        require(target == visualTarget && question.length <= 500 && preview.size in 1..3_000_000)
+        val messages = visionMessages(question, preview)
+        return send(
+            java.util.UUID.randomUUID().toString(),
+            messages,
+            call,
+            null,
+            target.base,
+            target.model,
+        )
+    }
 
     fun ask(
         session: String,
@@ -191,15 +251,22 @@ internal class Provider(context: Context) {
         messages: JSONArray,
         call: RequestCall? = null,
         emit: ((String) -> Unit)? = null,
+    ): String = send(session, messages, call, emit, url, model)
+
+    private fun send(
+        session: String,
+        messages: JSONArray,
+        call: RequestCall?,
+        emit: ((String) -> Unit)?,
+        base: String,
+        selectedModel: String,
     ): String {
-        val base = url
-        val data = Base64.decode(prefs.getString("token", null) ?: error("key"), Base64.NO_WRAP)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, data, 0, 12))
-        cipher.updateAAD(base.toByteArray())
-        val token = String(cipher.doFinal(data, 12, data.size - 12), Charsets.UTF_8)
+        val token = secret("token", base)
         val payload =
-            JSONObject().put("model", model).put("messages", messages).put("max_tokens", 2048)
+            JSONObject()
+                .put("model", selectedModel)
+                .put("messages", messages)
+                .put("max_tokens", 2048)
         val stream = emit != null && base == GO
         if (stream) payload.put("stream", true)
         val connection =
@@ -216,9 +283,11 @@ internal class Provider(context: Context) {
                 connection.setRequestProperty("x-opencode-session", session)
             connection.setRequestProperty("Authorization", "Bearer $token")
             connection.setRequestProperty("Content-Type", "application/json")
+            call?.checkActive()
             connection.outputStream.use { it.write(payload.toString().toByteArray()) }
             val status = connection.responseCode
-            if (stream && status in listOf(400, 422)) return complete(session, messages, call)
+            if (stream && status in listOf(400, 422))
+                return send(session, messages, call, null, base, selectedModel)
             if (status !in 200..299) throw ProviderError(status)
             if (
                 stream &&

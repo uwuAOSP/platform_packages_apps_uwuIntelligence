@@ -1,0 +1,32 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="capture_active">Capturing one screen for your selection</string>
+    <string name="capture_failed">No screen content was captured. Wait for the page to appear and try again, or choose an image from Photos. Some apps block screenshots.</string>
+    <string name="capture_retry">Capture again</string>
+    <string name="vision_failed">Unable to read this image. Try another one.</string>
+    <string name="vision_shutter">Identify</string>
+    <string name="vision_shutter_hint">Frame the object and tap Identify. The photo stays out of your gallery.</string>
+    <string name="vision_draw">Circle an area with your finger. Recognition runs on this device.</string>
+    <string name="vision_title">Identify an image</string>
+    <string name="vision_too_small">Draw a larger loop around the area you want to identify.</string>
+    <string name="vision_whole">Identify the whole image on device</string>
+    <string name="vision_selection">Selected image</string>
+    <string name="vision_redraw">Circle an area</string>
+    <string name="vision_ask">Ask about this image</string>
+    <string name="vision_online">Vision model response</string>
+    <string name="vision_local">On-device results</string>
+    <string name="vision_candidates">Possibly %1$s</string>
+    <string name="vision_truncated">Only the first 24 text regions were scanned. Circle a smaller area to read more.</string>
+    <string name="vision_unknown">No clear match. Try circling a single object or a line of text.</string>
+    <string name="vision_model_error">Part of the local recognition failed. Try a smaller area.</string>
+    <string name="vision_off">For online questions, set a vision model ID in Assistant settings.</string>
+    <string name="vision_default">What is in this image?</string>
+    <string name="vision_network_error">The vision request failed. Check the model, connection and API key.</string>
+    <string name="vision_confirm">Check before sending</string>
+    <string name="vision_destination">Only this preview and your question will be sent to %1$s using %2$s. Check for private details first.</string>
+    <string name="vision_question">Your question</string>
+    <string name="vision_send">Send once</string>
+</resources>

@@ -53,6 +53,7 @@ class AssistantActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
+        protectTaskAndScreenSharing()
         overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
         overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
         panel.open(intent, launchedFromPackage, savedInstanceState == null)
@@ -365,6 +366,7 @@ internal class AssistantPanel(
         }
         var url by remember { mutableStateOf(provider.url) }
         var model by remember { mutableStateOf(provider.model) }
+        var vision by remember { mutableStateOf(provider.visionModel) }
         var token by remember { mutableStateOf("") }
         var saved by remember { mutableStateOf(provider.configured) }
         var notice by remember { mutableStateOf("") }
@@ -407,6 +409,15 @@ internal class AssistantPanel(
                 enabled = !saving,
             )
             OutlinedTextField(
+                vision,
+                { vision = it.take(256) },
+                Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text(getString(R.string.vision_model)) },
+                supportingText = { Text(getString(R.string.vision_model_help)) },
+                enabled = !saving,
+            )
+            OutlinedTextField(
                 token,
                 { token = it },
                 Modifier.fillMaxWidth(),
@@ -427,6 +438,7 @@ internal class AssistantPanel(
                     {
                         url = GO
                         model = MODEL
+                        vision = ""
                         token = ""
                     },
                     enabled = !saving,
@@ -437,6 +449,7 @@ internal class AssistantPanel(
                     TextButton(
                         {
                             provider.clear()
+                            vision = ""
                             RecentConversation.clear()
                             conversationId++
                             token = ""
@@ -630,16 +643,20 @@ internal class AssistantPanel(
                         saving = true
                         val base = url.trim().trimEnd('/')
                         val name = model.trim()
+                        val visual = vision.trim()
                         val secret = token.trim()
                         scope.launch {
                             val changed =
                                 base != provider.url ||
                                     name != provider.model ||
+                                    visual != provider.visionModel ||
                                     secret.isNotEmpty()
                             val ok =
                                 !changed ||
                                     withContext(Dispatchers.IO) {
-                                        runCatching { provider.save(base, name, secret) }.isSuccess
+                                        runCatching {
+                                            provider.save(base, name, secret, visual)
+                                        }.isSuccess
                                     }
                             if (ok && changed) {
                                 RecentConversation.clear()
@@ -671,6 +688,7 @@ internal class AssistantPanel(
         }
         var typing by remember(invocation) { mutableStateOf(!voiceFirst || editor.text.isNotEmpty()) }
         var listening by remember(invocation) { mutableStateOf(false) }
+        var requestedTool by remember(invocation) { mutableStateOf<AssistantTool?>(null) }
         val focus = remember { FocusRequester() }
         val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
         var focusKeyboard by remember { mutableStateOf(false) }
@@ -736,6 +754,24 @@ internal class AssistantPanel(
             if (pending != null && pending !is Reply.Plan) {
                 pending = null
                 answer = getString(R.string.assistant_previous_cancelled)
+            }
+        }
+        if (!inSession) {
+            // A secure translucent window also blacks out the app underneath it.
+            // Start secure, then allow still screenshots only for ordinary unlocked content.
+            val secure =
+                restricted || inSettings || showHistory || memoryResult || pending != null ||
+                    busy || tracking != null || reports.isNotEmpty() ||
+                    remember(question, answer, editor.text) {
+                        listOf(question, answer, editor.text).any {
+                            it.isNotBlank() && PrivateRequests.isPrivate(it)
+                        }
+                    }
+            SideEffect {
+                val flag = WindowManager.LayoutParams.FLAG_SECURE
+                if ((window.attributes.flags and flag != 0) != secure) {
+                    window.setFlags(if (secure) flag else 0, flag)
+                }
             }
         }
         if (inSettings) {
@@ -896,12 +932,27 @@ internal class AssistantPanel(
             typing = true
             focusKeyboard = true
         }
+        fun openTool(tool: AssistantTool) {
+            if (!canExecute(generation)) return
+            keyboard?.hide()
+            listenOnOpen = false
+            listenAgain = false
+            requestedTool = null
+            tool.open(checkNotNull(activity))
+            if (tool == AssistantTool.SCREEN) {
+                // Remove our full-screen layer before the capture permission transition.
+                window.decorView.visibility = android.view.View.INVISIBLE
+                finish()
+            }
+        }
+
         fun request(
             q: String,
             chooseCity: Boolean = false,
             fromVoice: Boolean = false,
         ) {
             if (closing || busy || q.isBlank()) return
+            requestedTool = null
             val needsReview = reviewNext
             reviewNext = false
             // A local answer may arrive within this frame. End the editor session first so
@@ -987,6 +1038,18 @@ internal class AssistantPanel(
                         Reply.ComposeMessage(message.draft.copy(body = updated), reviewOnly = true)
                     fallback = getString(R.string.speech_draft_stop)
                 } else fallback = getString(R.string.speech_draft_stop)
+                return
+            }
+            val tool = if (!chooseCity) AssistantTool.parse(q) else null
+            if (tool != null) {
+                replaceInput("")
+                pending = null
+                if (canExecute(generation)) openTool(tool)
+                else {
+                    question = q
+                    answer = ""
+                    requestedTool = tool
+                }
                 return
             }
             val briefing = LocalBriefing.parse(q)
@@ -1281,6 +1344,21 @@ internal class AssistantPanel(
         }
         val overlay = RoundedCornerShape(30.dp)
         Column(Modifier.padding(5.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (!restricted && !busy && pending == null && question.isEmpty() && editor.text.isEmpty()) {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                ) {
+                    for (tool in AssistantTool.entries) {
+                        FilledTonalButton(
+                            onClick = { openTool(tool) },
+                            contentPadding = PaddingValues(horizontal = 12.dp),
+                        ) {
+                            Text(getString(tool.label), maxLines = 1)
+                        }
+                    }
+                }
+            }
             if (
                 !restricted && nothing && editor.text.isEmpty() && !busy && !listening && pending == null
             ) {
@@ -1451,11 +1529,15 @@ internal class AssistantPanel(
                             }) {
                                 Text(getString(R.string.assistant_stop))
                             }
-                        } else if (restricted && pending != null) {
+                        } else if (requestedTool != null && !restricted) {
+                            val tool = checkNotNull(requestedTool)
+                            Button({ openTool(tool) }) { Text(getString(tool.label)) }
+                        } else if (restricted && (pending != null || requestedTool != null)) {
                             Text(getString(R.string.assistant_unlock_first))
                             FlowRow {
                                 TextButton({
                                     pending = null
+                                    requestedTool = null
                                     answer = getString(R.string.assistant_cancelled)
                                 }) {
                                     Text(getString(R.string.assistant_cancel))

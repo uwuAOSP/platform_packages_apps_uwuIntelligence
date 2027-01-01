@@ -19,10 +19,12 @@ import android.provider.MediaStore
 import android.view.*
 import android.widget.*
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.*
 
 class PhotoActivity : ComponentActivity(), SurfaceHolder.Callback {
+    private val identify by lazy { intent.getBooleanExtra("identify", false) }
     private var camera: Camera? = null
     private lateinit var preview: SurfaceView
     private lateinit var picture: ImageView
@@ -89,6 +91,10 @@ class PhotoActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     override fun onResume() {
         super.onResume()
+        if (!unlocked()) {
+            finish()
+            return
+        }
         startPreview()
     }
 
@@ -186,8 +192,31 @@ class PhotoActivity : ComponentActivity(), SurfaceHolder.Callback {
                                     fail(getString(R.string.feature_camera_empty))
                                     return@takePicture
                                 }
-                                jpeg = bytes
                                 releaseCamera()
+                                if (identify) {
+                                    scope.launch {
+                                        val image =
+                                            withContext(Dispatchers.Default) {
+                                                runCatching {
+                                                        VisionBitmaps.decode(
+                                                            android.graphics.ImageDecoder
+                                                                .createSource(
+                                                                    java.nio.ByteBuffer.wrap(bytes)
+                                                                )
+                                                        )
+                                                    }
+                                                    .getOrNull()
+                                            }
+                                        if (image == null) fail(getString(R.string.vision_failed))
+                                        else if (!isFinishing && isResumed && unlocked()) {
+                                            setContent {
+                                                ToolTheme { VisionEditor(image, false, ::finish) }
+                                            }
+                                        }
+                                    }
+                                    return@takePicture
+                                }
+                                jpeg = bytes
                                 scope.launch {
                                     val bitmap =
                                         withContext(Dispatchers.Default) {
@@ -220,7 +249,17 @@ class PhotoActivity : ComponentActivity(), SurfaceHolder.Callback {
                     }
                 }
             }
-            tick(3)
+            if (identify) {
+                status.setText(R.string.vision_shutter_hint)
+                save.setText(R.string.vision_shutter)
+                save.visibility = View.VISIBLE
+                save.setOnClickListener {
+                    if (camera === cam && isResumed && unlocked()) {
+                        save.visibility = View.GONE
+                        tick(0)
+                    }
+                }
+            } else tick(3)
         } catch (e: Exception) {
             fail(getString(R.string.feature_camera_unavailable))
         }
