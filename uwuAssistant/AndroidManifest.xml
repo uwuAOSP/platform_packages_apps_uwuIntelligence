@@ -49,6 +49,8 @@
         <activity android:name=".WakePreviewActivity" android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:name=".PhotoActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" />
+        <activity android:name=".MusicRecognitionActivity" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:name=".VisionActivity" android:exported="false"
             android:excludeFromRecents="true" />
         <service android:name=".ScreenCaptureService" android:exported="false"

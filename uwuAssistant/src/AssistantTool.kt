@@ -42,12 +42,14 @@ internal fun ToolTheme(content: @Composable () -> Unit) {
 internal enum class AssistantTool(val label: Int) {
     SCREEN(R.string.tool_screen),
     CAMERA(R.string.tool_photo),
-    PICK(R.string.tool_gallery);
+    PICK(R.string.tool_gallery),
+    MUSIC(R.string.tool_music);
 
     fun open(context: Context) {
         val intent =
             when (this) {
                 CAMERA -> Intent(context, PhotoActivity::class.java).putExtra("identify", true)
+                MUSIC -> Intent(context, MusicRecognitionActivity::class.java)
                 SCREEN,
                 PICK ->
                     Intent(context, VisionActivity::class.java).putExtra("screen", this == SCREEN)
@@ -69,6 +71,10 @@ internal enum class AssistantTool(val label: Int) {
             Regex(
                 """(?:相册识图|从相册(?:选图|识图|选择图片)|识别(?:相册)?(?:照片|图片)(?:中的文字)?|提取图片文字|recognize (?:a |an )?(?:photo|image)|pick (?:a |an )?(?:photo|image)|read text from (?:a |an )?(?:photo|image))"""
             )
+        private val music =
+            Regex(
+                """(?:听歌识曲|听一下这首歌叫什么|识别(?:一下)?(?:这首)?(?:歌|歌曲|音乐)|这(?:首歌)?是(?:哪首|什么)歌|这首歌叫什么(?:名字)?|(?:现在|正在|当前)(?:放|播放)的(?:是)?(?:哪首|什么)歌|(?:听听|听一下)这是什么歌|what(?: is|['’]?s) (?:this song|playing)|what song is (?:this|playing)|identify (?:this |the )?(?:song|music)|name (?:this |that )?(?:song|tune))"""
+            )
 
         fun parse(input: String): AssistantTool? {
             if (input.length > 90) return null
@@ -84,6 +90,7 @@ internal enum class AssistantTool(val label: Int) {
                 screen.matches(text) -> SCREEN
                 camera.matches(text) -> CAMERA
                 gallery.matches(text) -> PICK
+                music.matches(text) -> MUSIC
                 else -> null
             }
         }

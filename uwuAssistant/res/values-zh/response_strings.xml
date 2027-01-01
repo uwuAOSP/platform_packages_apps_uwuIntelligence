@@ -29,7 +29,7 @@
     <string name="action_timer">启动 %1$d 秒倒计时</string>
     <string name="action_wifi">打开 Wi-Fi 设置</string>
     <string name="action_bluetooth">打开蓝牙设置</string>
-    <string name="reply_help">我能查天气、调设置、跨应用操作和起草消息。一次可以说最多五步，中途可以暂停或改动后面的步骤。授权过的常用操作可直接执行，敏感操作会先确认。你也可以让我在本机记住偏好或设置提醒。</string>
+    <string name="reply_help">我能圈画识图、拍照识物、听歌识曲、查天气、调设置和起草消息。跨应用任务一次最多五步，可以中途暂停或更改后续步骤。授权过的常用操作会直接执行，敏感操作先确认。偏好和提醒保存在本机。</string>
     <string name="reply_greeting">你好，我是 uwu 智能。今天想聊点什么？</string>
     <string name="reply_thanks">不客气！</string>
     <string name="shopping_compare">在当当比较「%1$s」的公开标价</string>

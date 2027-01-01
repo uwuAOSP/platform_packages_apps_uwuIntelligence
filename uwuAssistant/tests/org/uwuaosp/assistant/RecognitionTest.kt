@@ -5,6 +5,8 @@
 package org.uwuaosp.assistant
 
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import org.json.JSONObject
 
 object RecognitionTest {
     @JvmStatic
@@ -32,11 +34,16 @@ object RecognitionTest {
         )
         tool(AssistantTool.PICK, "识别相册图片", "从相册选图", "Recognize a photo")
         tool(AssistantTool.CAMERA, "拍照识物", "拍照识图", "帮我看看这是什么？", "What is this?")
+        tool(AssistantTool.MUSIC, "听歌识曲", "这是什么歌", "这首歌叫什么名字？", "What song is playing?")
         tool(
             null,
             "拍照",
             "打开相机",
+            "播放音乐",
+            "别给我听歌识曲",
             "不要圈画识图",
+            "这是什么歌，然后发给小明",
+            "How do I identify this song?",
             "发微信给小王说拍照识图",
             "拍照识物并发送",
             "相册",
@@ -149,6 +156,41 @@ object RecognitionTest {
             url == "data:image/jpeg;base64," + java.util.Base64.getEncoder().encodeToString(preview)
         )
 
-        println("$count recognition and selection checks passed")
+        val wav = MusicLookup.wave()
+        val header = ByteBuffer.wrap(wav).order(ByteOrder.LITTLE_ENDIAN)
+        verify(wav.size == 44 + 32000 * MusicLookup.SECONDS && header.getInt(4) == wav.size - 8)
+        verify(header.getInt(24) == 16000 && header.getInt(40) == wav.size - 44)
+        verify(header.getShort(22).toInt() == 1 && header.getShort(34).toInt() == 16)
+        verify(wav.copyOfRange(44, wav.size).all { it == 0.toByte() })
+        verify(Song.from("  ", "No title") == null)
+        verify(Song.from(" track ", null) == Song("track", ""))
+        verify(MusicLookup.parse(JSONObject("""{"status":"success","result":null}""")) == null)
+        verify(
+            MusicLookup.parse(
+                JSONObject("""{"status":"success","result":{"title":"A","artist":"B"}}""")
+            ) == Song("A", "B")
+        )
+        verify(runCatching { MusicLookup.parse(JSONObject("""{"status":"error"}""")) }.isFailure)
+        verify(
+            MusicLookup.parse(
+                JSONObject("""{"status":"success","result":{"title":"A","artist":null}}""")
+            ) == Song("A", "")
+        )
+        verify(
+            runCatching {
+                    MusicLookup.parse(
+                        JSONObject("""{"status":"success","result":{"title":null}}""")
+                    )
+                }
+                .isFailure
+        )
+        verify(
+            runCatching {
+                    MusicLookup.parse(JSONObject("""{"status":"success","result":{"title":123}}"""))
+                }
+                .isFailure
+        )
+        verify(runCatching { MusicLookup.parse(JSONObject("""{"status":"success"}""")) }.isFailure)
+        println("$count recognition, selection and audio checks passed")
     }
 }

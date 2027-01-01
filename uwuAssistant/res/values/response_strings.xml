@@ -29,7 +29,7 @@
     <string name="action_timer">Start a timer for %1$d seconds</string>
     <string name="action_wifi">Open Wi-Fi settings</string>
     <string name="action_bluetooth">Open Bluetooth settings</string>
-    <string name="reply_help">I can check the weather, change settings, work across apps and prepare drafts. Give me up to five steps. You can pause or change the remaining steps. I’ll run approved actions directly and ask before sensitive actions. You can also save preferences and reminders on this device.</string>
+    <string name="reply_help">I can circle part of your screen, identify objects and text, check what’s playing, adjust settings and prepare drafts. Give me up to five steps across apps. You can pause or change the next steps. I’ll run approved actions directly and ask before sensitive ones. You can save preferences and reminders on this device.</string>
     <string name="reply_greeting">Hi, I’m uwu Assistant. What can I help you with?</string>
     <string name="reply_thanks">You’re welcome!</string>
     <string name="shopping_compare">Compare listed prices for “%1$s” on Dangdang</string>

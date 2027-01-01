@@ -27,6 +27,7 @@ import org.json.JSONObject
 internal const val GO = "https://opencode.ai/inference/go/v1"
 internal const val MODEL = "deepseek-v4.1-flash"
 private const val ALIAS = "assistant-provider"
+private const val MUSIC_ORIGIN = "https://api.audd.io/"
 
 internal data class VisualTarget(val base: String, val model: String)
 
@@ -64,6 +65,9 @@ internal class Provider(context: Context) {
     val configured
         get() = prefs.contains("token")
 
+    val musicConfigured
+        get() = prefs.contains("audd_token")
+
     private fun key(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         return store.getKey(ALIAS, null) as? SecretKey
@@ -99,6 +103,16 @@ internal class Provider(context: Context) {
         cipher.updateAAD(origin.toByteArray())
         return String(cipher.doFinal(data, 12, data.size - 12), Charsets.UTF_8)
     }
+
+    fun saveMusicToken(token: String) {
+        require(token.length in 1..512)
+        check(prefs.edit().putString("audd_token", seal(MUSIC_ORIGIN, token)).commit())
+    }
+
+    fun clearMusicToken() = prefs.edit().remove("audd_token").apply()
+
+    fun identifyMusic(clip: ByteArray, call: RequestCall): Song? =
+        MusicLookup.identify(MUSIC_ORIGIN, secret("audd_token", MUSIC_ORIGIN), clip, call)
 
     fun save(base: String, name: String, token: String, vision: String) {
         val uri = URI(base)
