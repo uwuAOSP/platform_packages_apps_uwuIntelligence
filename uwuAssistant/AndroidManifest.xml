@@ -1,0 +1,88 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.uwuaosp.assistant">
+    <permission android:name="org.uwuaosp.assistant.permission.READ_ASSISTANT_CARDS"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="org.uwuaosp.assistant.permission.READ_ASSISTANT_CARDS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <queries>
+        <package android:name="org.uwuaosp.intelligence" />
+        <package android:name="com.tencent.mm" />
+        <package android:name="com.netease.cloudmusic" />
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="smsto" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+    </queries>
+    <application android:name=".AssistantApplication" android:localeConfig="@xml/locales_config"
+        android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true"
+        android:label="@string/feature_app_name" android:icon="@drawable/assistant" android:theme="@style/Assistant">
+        <provider android:name=".ReminderProvider"
+            android:authorities="org.uwuaosp.assistant.cards" android:exported="true"
+            android:permission="org.uwuaosp.assistant.permission.READ_ASSISTANT_CARDS" />
+        <service android:name=".ReminderJob" android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".WakePreviewActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <activity android:name=".PhotoActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" />
+        <service android:name=".WeChatReplies" android:label="@string/feature_replies_label"
+            android:exported="false" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+            <meta-data android:name="android.service.notification.default_filter_types"
+                android:value="conversations|alerting|silent" />
+        </service>
+        <service android:name=".AppTaskService" android:label="@string/feature_tasks_label"
+            android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/app_service" />
+        </service>
+        <service android:name=".GameService" android:label="@string/feature_game_label"
+            android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/game_service" />
+        </service>
+        <service android:name=".AssistantVoiceService"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data android:name="android.voice_interaction" android:resource="@xml/voice_interaction" />
+        </service>
+        <service android:name=".AssistantSessionService"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="false" />
+        <activity android:name=".AssistantActivity" android:exported="true"
+            android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize"
+            android:taskAffinity="org.uwuaosp.assistant.panel" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

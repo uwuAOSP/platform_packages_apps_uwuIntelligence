@@ -1,0 +1,16 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <style name="Assistant" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <style name="AssistantSession" parent="Assistant">
+        <item name="android:windowSoftInputMode">adjustNothing</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

@@ -1,0 +1,43 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="change_help">请说明要改哪一个未完成的步骤，也可以说“暂停”“继续”或“取消”。</string>
+    <string name="change_dependency">后续步骤还需要这一步的结果，请先修改或取消依赖它的步骤。</string>
+    <string name="change_choose">要改哪一步？请带上步骤编号。</string>
+    <string name="change_locked">这一步已经处理过，或编号不在当前计划中。</string>
+    <string name="change_applied">计划已调整，请核对剩余步骤。</string>
+    <string name="change_review">请在卡片上核对剩余操作后继续。</string>
+    <string name="change_prompt">修改步骤、暂停或继续</string>
+    <string name="change_ready">可以继续修改</string>
+    <string name="change_single">确认操作</string>
+    <string name="change_stopped">已取消任务</string>
+    <string name="memory_title">本机偏好</string>
+    <string name="memory_intro">只在本机保存你明确设置的偏好。清除偏好不会修改授权或已设置的提醒。</string>
+    <string name="memory_city">默认城市</string>
+    <string name="memory_app">常用应用</string>
+    <string name="memory_volume">常用媒体音量</string>
+    <string name="memory_unset">未设置</string>
+    <string name="memory_unknown">可以记住默认城市、常用应用和媒体音量。其他私人信息请在原应用管理。</string>
+    <string name="memory_bad">请检查城市、应用名或 0 到 100 的音量值。</string>
+    <string name="memory_missing">尚未设置%1$s，可在本机偏好中添加。</string>
+    <string name="memory_saved">已保存在本机 · %1$s · %2$s</string>
+    <string name="memory_row">%1$s · %2$s</string>
+    <string name="memory_forgot">已忘记%1$s</string>
+    <string name="memory_forget">忘记</string>
+    <string name="memory_clear">清除所有偏好</string>
+    <string name="memory_reset">清除已保存的城市、常用应用和媒体音量？</string>
+    <string name="memory_manage">管理偏好</string>
+    <string name="memory_clear_hint">请打开本机偏好并确认“清除所有偏好”。</string>
+    <string name="memory_saved_all">已保存偏好</string>
+    <string name="memory_close">返回</string>
+    <string name="memory_edit">修改</string>
+    <string name="memory_save">保存</string>
+    <string name="speech_offline_only">当前语言没有可用的本机识别服务，请使用键盘或安装离线语言包。</string>
+    <string name="speech_busy">已停止收音，点按可重试。</string>
+    <string name="speech_draft_stop">可以修改或取消草稿。发送消息需点按确认。</string>
+    <string name="speech_draft_edit">修改消息正文</string>
+    <string name="speech_draft_review">核对消息</string>
+    <string name="change_apply_edit">应用修改</string>
+</resources>

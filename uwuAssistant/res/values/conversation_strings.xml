@@ -1,0 +1,43 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="change_help">Tell me which unfinished step to change. You can also say “pause”, “continue” or “cancel”.</string>
+    <string name="change_dependency">Another step needs this result. Change or remove that step first.</string>
+    <string name="change_choose">Which step? Include its number.</string>
+    <string name="change_locked">That step was already processed or is not in this plan.</string>
+    <string name="change_applied">Plan changed. Review the remaining steps.</string>
+    <string name="change_review">Review the remaining actions on the card to continue.</string>
+    <string name="change_prompt">Change a step or give a command</string>
+    <string name="change_ready">Ready for changes</string>
+    <string name="change_single">Review action</string>
+    <string name="change_stopped">Task cancelled</string>
+    <string name="memory_title">Local preferences</string>
+    <string name="memory_intro">Only preferences you set are saved on this device. Clearing them does not change permissions or scheduled reminders.</string>
+    <string name="memory_city">Default city</string>
+    <string name="memory_app">Favorite app</string>
+    <string name="memory_volume">Usual media volume</string>
+    <string name="memory_unset">Not set</string>
+    <string name="memory_unknown">I can remember a city, a favorite app or a media volume. Manage private details in the original app.</string>
+    <string name="memory_bad">That value cannot be used. Check the city, app name or a volume from 0 to 100.</string>
+    <string name="memory_missing">You haven’t set %1$s yet. Open Local preferences to set it.</string>
+    <string name="memory_saved">Saved on this device · %1$s · %2$s</string>
+    <string name="memory_row">%1$s · %2$s</string>
+    <string name="memory_forgot">Forgot %1$s</string>
+    <string name="memory_forget">Forget</string>
+    <string name="memory_clear">Clear all preferences</string>
+    <string name="memory_reset">Clear the saved city, favorite app and media volume?</string>
+    <string name="memory_manage">Manage preferences</string>
+    <string name="memory_clear_hint">Open Local preferences and confirm “Clear all preferences”.</string>
+    <string name="memory_saved_all">Preferences saved</string>
+    <string name="memory_close">Back</string>
+    <string name="memory_edit">Edit</string>
+    <string name="memory_save">Save</string>
+    <string name="speech_offline_only">No on-device recognizer is available for this language. Use the keyboard or install an offline language pack.</string>
+    <string name="speech_busy">Listening stopped. Tap to try again.</string>
+    <string name="speech_draft_stop">You can edit or cancel a draft. Sending still requires a tap.</string>
+    <string name="speech_draft_edit">Edit message text</string>
+    <string name="speech_draft_review">Review message</string>
+    <string name="change_apply_edit">Apply change</string>
+</resources>

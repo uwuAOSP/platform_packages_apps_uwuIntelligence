@@ -1,0 +1,72 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="feature_app_name">uwu Assistant</string>
+    <string name="feature_replies_label">uwu Intelligence · WeChat replies and music controls</string>
+    <string name="feature_tasks_label">uwu Intelligence · App actions</string>
+    <string name="feature_game_label">uwu Single-player Game Assistant</string>
+    <string name="app_service_description">During requested tasks, uwu Assistant can read the selected app, tap controls, fill in searches, scroll and check results. Only WeChat contact selection may briefly use gestures and window screenshots in memory. No page uploads. Review messages yourself. Use the floating control to stop.</string>
+    <string name="game_description">Once you start it manually, the assistant reads the selected game window, sends screenshots to your chosen model, and taps or drags automatically. Tap the floating button to stop.</string>
+    <string name="feature_replay">Replay</string>
+    <string name="feature_brand">uwu Intelligence</string>
+    <string name="feature_replay_hint">Tap to replay · Swipe down to close</string>
+    <string name="feature_camera_permission">Allow camera access to take a photo</string>
+    <string name="feature_camera_starting">Starting camera…</string>
+    <string name="feature_cancel">Cancel</string>
+    <string name="feature_camera_save">Save to gallery</string>
+    <string name="feature_camera_busy">Taking photo…</string>
+    <string name="feature_camera_timeout">The camera timed out. Try again.</string>
+    <string name="feature_camera_empty">No photo received. Try again.</string>
+    <string name="feature_camera_preview">Photo taken. Tap Cancel to discard it.</string>
+    <string name="feature_camera_failed">Could not take a photo. Try again.</string>
+    <string name="feature_camera_unavailable">Camera unavailable. Check permissions and close other apps using the camera.</string>
+    <string name="feature_camera_saved">Saved to gallery</string>
+    <string name="feature_camera_save_failed">Could not save the photo. Check your storage space.</string>
+    <string name="feature_voice_unclear">Please repeat that or use voice typing on your keyboard.</string>
+    <string name="feature_voice_no_language">The speech model for this language is missing. Try voice typing on your keyboard.</string>
+    <string name="feature_voice_mic_access">Allow microphone access</string>
+    <string name="feature_voice_recognition_error">Speech recognition unavailable (error %1$d). Try voice typing on your keyboard.</string>
+    <string name="feature_voice_repeat">Could you say that again?</string>
+    <string name="feature_voice_load_failed">Could not load offline speech recognition. Use the keyboard instead.</string>
+    <string name="feature_voice_recognition_failed">Offline speech recognition failed. Check the microphone and available storage.</string>
+    <string name="feature_voice_service_unavailable">Speech service unavailable. Try voice typing on your keyboard.</string>
+    <string name="feature_voice_mic_required">Allow microphone access to use voice input.</string>
+    <string name="feature_keyboard">Keyboard input</string>
+    <string name="feature_stop_listening">Stop listening</string>
+    <string name="feature_voice_input">Voice input</string>
+    <string name="feature_voice_preparing">Getting ready…</string>
+    <string name="feature_voice_listening">Listening…</string>
+    <string name="feature_voice_prompt">Tap to speak</string>
+    <string name="feature_settings">Settings</string>
+    <string name="feature_game_enable">Single-player game assistance · Experimental</string>
+    <string name="feature_game_open_failed">Could not start. Return to the game and open the assistant again.</string>
+    <string name="feature_game_select">Select your current single-player mode</string>
+    <string name="feature_game_war">Honkai: Star Rail · Currency Wars</string>
+    <string name="feature_game_domain">Genshin Impact · Solo Domain</string>
+    <string name="feature_game_hollow">Zenless Zone Zero · Hollow Zero</string>
+    <string name="feature_game_consent">In a single-player session, hold the power button to open the assistant. When you start, it will repeatedly send game screenshots to %1$s. These may include account information and will use your API quota. The %2$s model may misread the screen and take actions automatically. Assistance ends after 20 minutes or 120 requests, whichever comes first. Tap the floating button to stop at any time.</string>
+    <string name="feature_game_accessibility">Enable accessibility service</string>
+    <string name="feature_game_accept">Agree and start</string>
+    <string name="feature_game_preview">Preview once</string>
+    <string name="feature_game_window_changed">Game window changed. Assistance stopped.</string>
+    <string name="feature_game_stop">Stop assistance</string>
+    <string name="feature_game_fullscreen">Open the selected game in full-screen single-player mode first.</string>
+    <string name="feature_game_timeout">Game assistance timed out</string>
+    <string name="feature_game_http_error">Vision request failed (HTTP %1$d). Assistance stopped.</string>
+    <string name="feature_game_vision_timeout">The vision model timed out. Assistance stopped.</string>
+    <string name="feature_game_vision_error">Assistance stopped. Check the game screen and vision model settings.</string>
+    <string name="feature_game_stop_preview">Stop preview</string>
+    <string name="feature_game_stop_step">Stop · %1$d</string>
+    <string name="feature_game_preview_detected">Detected %1$s. Preview only, no action taken.</string>
+    <string name="feature_game_preview_stopped">The model suggested stopping. No action taken.</string>
+    <string name="feature_game_invalid_response">Could not verify the model response. No action taken.</string>
+    <string name="feature_game_unsafe">Could not verify a safe single-player action. Assistance stopped.</string>
+    <string name="feature_game_no_progress">Repeated actions made no progress. Assistance stopped.</string>
+    <string name="feature_game_limit">Reached 120 requests. Assistance stopped.</string>
+    <plurals name="feature_camera_countdown">
+        <item quantity="one">Taking photo in %1$d second</item>
+        <item quantity="other">Taking photo in %1$d seconds</item>
+    </plurals>
+</resources>
