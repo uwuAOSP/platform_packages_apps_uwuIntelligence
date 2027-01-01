@@ -27,6 +27,7 @@ data class LiveActivity(
     val expiresAtMillis: Long = System.currentTimeMillis() + DEFAULT_TTL_MILLIS,
     val clickIntent: Intent? = null,
     val clickPendingIntent: PendingIntent? = null,
+    val isSensitive: Boolean = true,
 ) {
     enum class Category {
         NAVIGATION,

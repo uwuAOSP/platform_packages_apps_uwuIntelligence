@@ -13,6 +13,7 @@ import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.UserManager
 import android.provider.CalendarContract
 import android.text.format.DateFormat
 import android.util.Log
@@ -48,6 +49,7 @@ class SmartspaceAggregator(
                 compareByDescending<LiveActivity> { it.priority }
                     .thenByDescending { it.createdAtMillis }
             )
+            .take(MAX_TARGETS)
             .map { renderer.toSmartspaceTarget(it) }
     }
 
@@ -90,10 +92,12 @@ class SmartspaceAggregator(
             createdAtMillis = now,
             expiresAtMillis = now + TWELVE_HOURS_MILLIS,
             clickIntent = Intent(android.provider.Settings.ACTION_ZEN_MODE_SETTINGS),
+            isSensitive = false,
         )
     }
 
     private fun buildUpcomingCalendarActivity(): LiveActivity? {
+        if (context.getSystemService(UserManager::class.java)?.isUserUnlocked != true) return null
         if (context.checkSelfPermission(Manifest.permission.READ_CALENDAR) !=
             PackageManager.PERMISSION_GRANTED
         ) {
@@ -148,14 +152,15 @@ class SmartspaceAggregator(
                         clickIntent = Intent(Intent.ACTION_VIEW, eventUri),
                     )
                 }
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to query upcoming calendar events", t)
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Failed to query upcoming calendar events", e)
             null
         }
     }
 
     companion object {
         private const val TAG = "SmartspaceAggregator"
+        private const val MAX_TARGETS = 10
         private const val THIRTY_MINUTES_MILLIS = 30 * 60 * 1000L
         private const val TWELVE_HOURS_MILLIS = 12 * 60 * 60 * 1000L
     }

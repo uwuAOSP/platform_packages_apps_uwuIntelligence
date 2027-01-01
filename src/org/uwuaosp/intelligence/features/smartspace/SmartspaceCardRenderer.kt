@@ -74,6 +74,7 @@ class SmartspaceCardRenderer(private val context: Context) {
 
         return SmartspaceTarget.Builder(activity.id, componentName, Process.myUserHandle())
             .setFeatureType(mapFeatureType(activity.category))
+            .setSensitive(activity.isSensitive)
             .setHeaderAction(actionBuilder.build())
             .setRemoteViews(remoteViews)
             .setCreationTimeMillis(activity.createdAtMillis)

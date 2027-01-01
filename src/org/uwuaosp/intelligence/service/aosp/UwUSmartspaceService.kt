@@ -16,11 +16,18 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.service.smartspace.SmartspaceService
 import android.util.Log
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.uwuaosp.intelligence.UwUIntelligenceApp
 import org.uwuaosp.intelligence.core.model.LiveActivity
 import org.uwuaosp.intelligence.core.store.LiveActivityStore
 import org.uwuaosp.intelligence.features.smartspace.SmartspaceAggregator
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Thin AOSP SmartspaceService adapter for org.uwuaosp.intelligence.
@@ -28,7 +35,9 @@ import java.util.concurrent.ConcurrentHashMap
  */
 class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
 
-    private val sessions = ConcurrentHashMap<SmartspaceSessionId, SmartspaceConfig>()
+    private val sessions = mutableSetOf<SmartspaceSessionId>()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val updates = Channel<Unit>(Channel.CONFLATED)
     private lateinit var aggregator: SmartspaceAggregator
     private var receiverRegistered = false
 
@@ -36,7 +45,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 UwUIntelligenceApp.instance.eventLog.record(TAG, "Signal: ${intent.action}")
-                pushAllSessions()
+                updates.trySend(Unit)
             }
         }
 
@@ -44,6 +53,20 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
         super.onCreate()
         val app = UwUIntelligenceApp.instance
         aggregator = SmartspaceAggregator(this, app.activityStore, app.featureFlags)
+        scope.launch {
+            for (ignored in updates) {
+                if (sessions.isEmpty()) continue
+                try {
+                    val targets = withContext(Dispatchers.IO) { aggregator.buildTargets() }
+                    // Read the active sessions after the query; some may have closed meanwhile.
+                    sessions.forEach { updateSmartspaceTargets(it, targets) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to publish Smartspace targets", e)
+                }
+            }
+        }
         app.activityStore.addListener(this)
 
         val filter =
@@ -52,6 +75,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
                 addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
                 addAction(Intent.ACTION_TIME_CHANGED)
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
+                addAction(Intent.ACTION_USER_UNLOCKED)
             }
         registerReceiver(systemSignalReceiver, filter, RECEIVER_NOT_EXPORTED)
         receiverRegistered = true
@@ -65,6 +89,8 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
             receiverRegistered = false
         }
         UwUIntelligenceApp.instance.activityStore.removeListener(this)
+        updates.close()
+        scope.cancel()
         sessions.clear()
         UwUIntelligenceApp.instance.eventLog.record(TAG, "SmartspaceService destroyed")
         super.onDestroy()
@@ -74,12 +100,12 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
         config: SmartspaceConfig,
         sessionId: SmartspaceSessionId,
     ) {
-        sessions[sessionId] = config
+        sessions.add(sessionId)
         UwUIntelligenceApp.instance.eventLog.record(
             TAG,
             "Session created: ${sessionId.id} surface=${config.uiSurface}",
         )
-        pushUpdate(sessionId)
+        updates.trySend(Unit)
     }
 
     override fun notifySmartspaceEvent(
@@ -93,7 +119,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
     }
 
     override fun onRequestSmartspaceUpdate(sessionId: SmartspaceSessionId) {
-        pushUpdate(sessionId)
+        if (sessionId in sessions) updates.trySend(Unit)
     }
 
     override fun onDestroySmartspaceSession(sessionId: SmartspaceSessionId) {
@@ -106,21 +132,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
     }
 
     override fun onActivitiesChanged(activities: List<LiveActivity>) {
-        pushAllSessions()
-    }
-
-    private fun pushAllSessions() {
-        sessions.keys.forEach { pushUpdate(it) }
-    }
-
-    private fun pushUpdate(sessionId: SmartspaceSessionId) {
-        try {
-            val targets = aggregator.buildTargets()
-            updateSmartspaceTargets(sessionId, targets)
-        } catch (t: Throwable) {
-            Log.e(TAG, "Failed to push Smartspace targets for ${sessionId.id}", t)
-            UwUIntelligenceApp.instance.eventLog.record(TAG, "Push error: ${t.message}")
-        }
+        updates.trySend(Unit)
     }
 
     companion object {
