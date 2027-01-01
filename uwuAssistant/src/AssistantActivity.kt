@@ -273,8 +273,9 @@ internal class AssistantPanel(
             if (isSystemInDarkTheme()) dynamicDarkColorScheme(this)
             else dynamicLightColorScheme(this)
         MaterialTheme(colorScheme = colors) {
+            val fromPreferences = activity?.intent?.action == Intent.ACTION_APPLICATION_PREFERENCES
             var settings by remember(invocation) {
-                mutableStateOf((openSettings || reminderPanel.visible) && !restricted)
+                mutableStateOf((fromPreferences || openSettings || reminderPanel.visible) && !restricted)
             }
             val clock = wakeClock(invocation)
             val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
@@ -290,6 +291,13 @@ internal class AssistantPanel(
                 closing = true
                 keyboard?.hide()
             }
+            fun changeSettings(show: Boolean) {
+                when {
+                    !show && fromPreferences -> dismiss()
+                    show && (restricted || locked()) -> unlock { settings = true }
+                    else -> settings = show
+                }
+            }
             val exit = assistantExit(
                 invocation, settings, closing, { dismiss() }, finish, predictiveBack = !inSession
             )
@@ -302,7 +310,7 @@ internal class AssistantPanel(
             if (inSession) {
                 SideEffect { back = { dismiss() } }
             } else BackHandler(settings) {
-                settings = false
+                changeSettings(false)
             }
             Box(
                 Modifier.fillMaxSize()
@@ -341,10 +349,7 @@ internal class AssistantPanel(
                     contentColor = colors.onSurface,
                 ) {
                     key(conversationId) {
-                        Conversation(provider, settings && !restricted, { dismiss() }) { show ->
-                            if (show && (restricted || locked())) unlock { settings = true }
-                            else settings = show
-                        }
+                        Conversation(provider, settings && !restricted, { dismiss() }, ::changeSettings)
                     }
                 }
             }
