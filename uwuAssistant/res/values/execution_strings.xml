@@ -38,6 +38,8 @@
     <string name="screen_result">Verified calculator result · %1$s</string>
     <string name="screen_tab">Open the timer tab in %1$s</string>
     <string name="screen_tap">In %1$s, tap “%2$s”</string>
+    <string name="screen_find">In %1$s, scroll to “%2$s” and open it</string>
+    <string name="screen_not_found">No matching control was found within four scrolls. Continue in the app.</string>
     <string name="screen_input">In %1$s, enter “%2$s” in search</string>
     <string name="screen_scroll">In %1$s, scroll down</string>
     <string name="screen_up">In %1$s, scroll up</string>

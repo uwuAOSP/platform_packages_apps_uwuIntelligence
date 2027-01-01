@@ -12,6 +12,7 @@ internal data class ScreenGoal(val kind: Kind, val value: String = "", val expec
         CALCULATE(R.string.screen_calculate, Capability.CALCULATE),
         TIMER_TAB(R.string.screen_tab, Capability.NAVIGATE),
         TAP(R.string.screen_tap, Capability.NAVIGATE),
+        FIND(R.string.screen_find, Capability.NAVIGATE),
         FILL(R.string.screen_input, Capability.INPUT),
         DOWN(R.string.screen_scroll, Capability.NAVIGATE),
         UP(R.string.screen_up, Capability.NAVIGATE),
@@ -19,6 +20,9 @@ internal data class ScreenGoal(val kind: Kind, val value: String = "", val expec
         READ(R.string.screen_read, Capability.READ),
         WEB(R.string.screen_search_read, Capability.READ),
     }
+
+    fun continuesIn(previous: String?, target: String?) =
+        kind != Kind.WEB && previous != null && previous == target
 
     private fun command(name: String): Command {
         val label =
@@ -29,7 +33,10 @@ internal data class ScreenGoal(val kind: Kind, val value: String = "", val expec
             }
         // Free-form control labels and external web submissions require one-time review.
         val access =
-            if (kind == Kind.WEB || kind == Kind.TAP && !navigation.matches(value))
+            if (
+                kind == Kind.WEB ||
+                    (kind == Kind.TAP || kind == Kind.FIND) && !navigation.matches(value)
+            )
                 Capability.REVIEW
             else kind.access
         return Command(label, name, spec = ActionSpec(access, screen = this)) { context ->
@@ -63,11 +70,11 @@ internal data class ScreenGoal(val kind: Kind, val value: String = "", val expec
             )
         private val specific =
             Regex(
-                """(?:在|打开|进入)(.{1,32}?)(?:里面|里|中|上|的|[，, ])?(点击|点按|选择|(?:在)?搜索框(?:里|中)?输入|向下滚动|向上滚动|下滑|上滑|返回上一页|读取可见结果|读取页面|读取结果)(.{0,80})"""
+                """(?:在|打开|进入)(.{1,32}?)(?:里面|里|中|上|的|[，, ])?(找到并打开|找到并点击|查找并打开|滚动到并点击|点击|点按|选择|(?:在)?搜索框(?:里|中)?输入|向下滚动|向上滚动|下滑|上滑|返回上一页|读取可见结果|读取页面|读取结果)(.{0,80})"""
             )
         private val english =
             Regex(
-                """(?i)in (.{1,32}?)[, ]+\s*(tap|click|select|type in search|scroll down|scroll up|go back|read results|read page)\b\s*(.{0,80})"""
+                """(?i)in (.{1,32}?)[, ]+\s*(find and open|find and tap|tap|click|select|type in search|scroll down|scroll up|go back|read results|read page)\b\s*(.{0,80})"""
             )
         private val web =
             Regex(
@@ -160,6 +167,12 @@ internal data class ScreenGoal(val kind: Kind, val value: String = "", val expec
             val (app, verb, tail) = match.destructured
             val kind =
                 when (verb.lowercase()) {
+                    "找到并打开",
+                    "找到并点击",
+                    "查找并打开",
+                    "滚动到并点击",
+                    "find and open",
+                    "find and tap" -> Kind.FIND
                     "点击",
                     "点按",
                     "选择",
@@ -186,7 +199,7 @@ internal data class ScreenGoal(val kind: Kind, val value: String = "", val expec
             val value = tail.trim().trim('“', '”', '「', '」', '"')
             if (
                 !safeTarget(app) ||
-                    if (kind in setOf(Kind.TAP, Kind.FILL)) !safeTarget(value)
+                    if (kind in setOf(Kind.TAP, Kind.FILL, Kind.FIND)) !safeTarget(value)
                     else value.isNotEmpty()
             )
                 return null

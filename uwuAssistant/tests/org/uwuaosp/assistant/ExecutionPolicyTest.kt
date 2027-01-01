@@ -137,6 +137,23 @@ object ExecutionPolicyTest {
             (chainEn.steps.last() as TaskStep.Device).command.spec.screen?.kind ==
                 ScreenGoal.Kind.BACK
         )
+        val find = (local("在阅读器里找到并打开目录，然后读取页面") as Reply.Plan).task
+        val target = (find.steps.first() as TaskStep.Device).command
+        val locate = checkNotNull(target.spec.screen)
+        verify(target.appName == "阅读器" && locate.kind == ScreenGoal.Kind.FIND)
+        verify(locate.value == "目录" && target.spec.capability == Capability.REVIEW)
+        verify(locate.continuesIn("reader", "reader"))
+        verify(!locate.continuesIn(null, null) && !locate.continuesIn("reader", "other"))
+        verify(!ScreenGoal(ScreenGoal.Kind.WEB).continuesIn("browser", "browser"))
+        val read = (find.steps.last() as TaskStep.Device).command
+        verify(read.appName == target.appName && read.spec.screen?.kind == ScreenGoal.Kind.READ)
+        val navigate = (local("In Clock find and open Stopwatch") as Reply.Control).command
+        verify(navigate.spec.capability == Capability.NAVIGATE)
+        verify(navigate.spec.screen == ScreenGoal(ScreenGoal.Kind.FIND, "Stopwatch"))
+        verify(ScreenGoal.follow(target, "找到并点击付款") == null)
+        verify(ScreenGoal.follow(target, "find and tap Send") == null)
+        verify(ScreenGoal.follow(target, "找到并打开删除") == null)
+        verify(ScreenGoal.follow(target, "find and open") == null)
         val search = local("在Chrome的搜索框里输入纸飞机") as Reply.Control
         verify(search.command.appName == "Chrome" && search.command.spec.screen?.value == "纸飞机")
         verify(ScreenGoal.follow(null, "点击阅读章节") == null)

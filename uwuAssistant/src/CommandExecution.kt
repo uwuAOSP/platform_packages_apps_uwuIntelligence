@@ -37,6 +37,14 @@ internal suspend fun Command.perform(
         ActionReceipt(Outcome.REQUESTED, context.getString(R.string.exec_unverified, label))
     fun launch() {
         if (!allowed()) throw AppError(context.getString(R.string.access_changed))
+        // A verified previous step can leave us inside a detail page. Re-sending
+        // the launcher intent here can reset that task and lose the selected page.
+        if (spec.screen?.continuesIn(previous, packageName) == true) {
+            if (service?.isForeground(checkNotNull(previous)) != true)
+                throw AppError(context.getString(R.string.task_left_app))
+            dispatched()
+            return
+        }
         dispatched()
         dispatch(context)
     }

@@ -247,6 +247,44 @@ internal class ScreenNavigator(
         return hits.one()
     }
 
+    private fun List<Control>.scroll(direction: Int): Control? =
+        filter {
+                it.node.isScrollable && it.node.actionList.any { action -> action.id == direction }
+            }
+            .one()
+
+    // Only an explicit find request may move past the current viewport. Wait for two
+    // matching observations after each scroll and stop if a list wraps around.
+    private suspend fun reveal(goal: ScreenGoal) {
+        val visited = mutableSetOf<List<Pair<String, String>>>()
+        var previousPage: List<Pair<String, String>>? = null
+        repeat(5) { page ->
+            var prior: List<Pair<String, String>>? = null
+            val found =
+                await(timeout = 2400, error = R.string.screen_not_found) { items ->
+                    if (items.isEmpty()) return@await null
+                    val keys = items.map { it.key }
+                    if (keys == previousPage || keys != prior) {
+                        prior = keys
+                        return@await null
+                    }
+                    if (!visited.add(keys)) fail(R.string.screen_not_found)
+                    if (items.matching(goal) != null) return@await true
+                    if (items.any { it.label.equals(goal.value, true) })
+                        fail(R.string.screen_denied)
+                    if (page == 4) fail(R.string.screen_not_found)
+                    val list =
+                        items.scroll(ACTION_SCROLL_FORWARD) ?: fail(R.string.screen_not_found)
+                    if (!checked(list).performAction(ACTION_SCROLL_FORWARD))
+                        fail(R.string.task_control_unavailable)
+                    previousPage = keys
+                    false
+                }
+            if (found) return
+        }
+        fail(R.string.screen_not_found)
+    }
+
     suspend fun perform(goal: ScreenGoal, label: String): ActionReceipt {
         if (
             target in
@@ -344,11 +382,13 @@ internal class ScreenNavigator(
                 }
             }
             else -> {
+                if (goal.kind == ScreenGoal.Kind.FIND) reveal(goal)
                 val before = await { items ->
                     if (items.isEmpty()) return@await null
                     val keys = items.map { it.key }
                     when (goal.kind) {
                         ScreenGoal.Kind.TIMER_TAB,
+                        ScreenGoal.Kind.FIND,
                         ScreenGoal.Kind.TAP -> {
                             if (
                                 goal.kind == ScreenGoal.Kind.TIMER_TAB &&
@@ -358,7 +398,7 @@ internal class ScreenNavigator(
                             val item = items.matching(goal) ?: return@await null
                             if (item.row()?.isSelected != true) {
                                 if (
-                                    goal.kind == ScreenGoal.Kind.TAP &&
+                                    goal.kind != ScreenGoal.Kind.TIMER_TAB &&
                                         (!ScreenGoal.safeTarget(item.label) ||
                                             items.any {
                                                 it.row() == item.row() &&
@@ -386,13 +426,7 @@ internal class ScreenNavigator(
                             val scroll =
                                 if (goal.kind == ScreenGoal.Kind.DOWN) ACTION_SCROLL_FORWARD
                                 else ACTION_SCROLL_BACKWARD
-                            val item =
-                                items
-                                    .filter {
-                                        it.node.isScrollable &&
-                                            it.node.actionList.any { a -> a.id == scroll }
-                                    }
-                                    .one() ?: return@await null
+                            val item = items.scroll(scroll) ?: return@await null
                             if (!checked(item).performAction(scroll))
                                 fail(R.string.task_control_unavailable)
                         }
@@ -403,7 +437,9 @@ internal class ScreenNavigator(
                     if (items.isEmpty()) return@await null
                     val tab = goal.kind == ScreenGoal.Kind.TIMER_TAB
                     val selected =
-                        (tab || goal.kind == ScreenGoal.Kind.TAP) &&
+                        (tab ||
+                            goal.kind == ScreenGoal.Kind.TAP ||
+                            goal.kind == ScreenGoal.Kind.FIND) &&
                             items.matching(goal)?.row()?.isSelected == true
                     val timerContent = items.any { it.id == "tab_menu_timer" && it.node.isSelected }
                     if (selected || tab && timerContent || !tab && before != items.map { it.key })

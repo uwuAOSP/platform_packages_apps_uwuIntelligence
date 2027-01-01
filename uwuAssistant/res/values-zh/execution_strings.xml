@@ -38,6 +38,8 @@
     <string name="screen_result">计算器结果已核实 · %1$s</string>
     <string name="screen_tab">打开%1$s的计时器页面</string>
     <string name="screen_tap">在%1$s中点击“%2$s”</string>
+    <string name="screen_find">在%1$s中滚动查找并打开“%2$s”</string>
+    <string name="screen_not_found">查找范围内没有匹配的控件，最多滚动四次。请在应用内继续。</string>
     <string name="screen_input">在%1$s的搜索框输入“%2$s”</string>
     <string name="screen_scroll">在%1$s中向下滚动</string>
     <string name="screen_up">在%1$s中向上滚动</string>
