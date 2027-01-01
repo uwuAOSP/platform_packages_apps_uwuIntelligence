@@ -16,6 +16,7 @@ import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Binder
 import android.os.Bundle
+import android.os.SystemProperties
 import android.os.UserManager
 import java.util.concurrent.Executors
 import org.uwuaosp.intelligence.R
@@ -106,6 +107,7 @@ class AssistantCardProvider : ContentProvider() {
     ): Int = throw UnsupportedOperationException()
 
     companion object {
+        internal val enabled = SystemProperties.getBoolean("ro.uwu.test_features", false)
         private const val ASSISTANT = "org.uwuaosp.assistant"
         private const val LAUNCHER = "com.android.launcher3"
         private const val CARD_ID = "uwu_assistant_current"
@@ -115,6 +117,7 @@ class AssistantCardProvider : ContentProvider() {
         private val executor = Executors.newSingleThreadExecutor()
 
         fun requestRefresh() {
+            if (!enabled) return
             executor.execute {
                 refresh()
                 UwUIntelligenceApp.instance.contentResolver.notifyChange(DISPLAY, null, 0)
@@ -123,6 +126,7 @@ class AssistantCardProvider : ContentProvider() {
 
         @Synchronized
         private fun refresh(): LiveActivity? {
+            if (!enabled) return null
             val app = UwUIntelligenceApp.instance
             val current = runCatching { read(app) }.getOrNull()
             val store = app.activityStore

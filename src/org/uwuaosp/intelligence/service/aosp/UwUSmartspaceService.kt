@@ -79,8 +79,10 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
                 addAction(Intent.ACTION_TIME_CHANGED)
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
                 addAction(Intent.ACTION_USER_UNLOCKED)
-                addAction(Intent.ACTION_USER_PRESENT)
-                addAction(Intent.ACTION_SCREEN_OFF)
+                if (AssistantCardProvider.enabled) {
+                    addAction(Intent.ACTION_USER_PRESENT)
+                    addAction(Intent.ACTION_SCREEN_OFF)
+                }
             }
         registerReceiver(systemSignalReceiver, filter, RECEIVER_NOT_EXPORTED)
         receiverRegistered = true
