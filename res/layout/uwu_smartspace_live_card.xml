@@ -7,6 +7,8 @@
     android:id="@+id/uwu_card_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="76dp"
     android:orientation="vertical">
 
     <LinearLayout
@@ -17,9 +19,9 @@
 
         <ImageView
             android:id="@+id/uwu_card_icon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginEnd="8dp"
+            android:layout_width="18sp"
+            android:layout_height="18sp"
+            android:layout_marginEnd="4dp"
             android:importantForAccessibility="no"
             android:scaleType="fitCenter" />
 
@@ -29,10 +31,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="variable-title-medium-emphasized"
+            android:includeFontPadding="false"
+            android:lineHeight="24sp"
             android:maxLines="1"
             android:textColor="#FFFFFFFF"
-            android:textSize="20sp" />
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/uwu_card_badge"
@@ -50,11 +54,15 @@
         android:id="@+id/uwu_card_subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="9dp"
         android:ellipsize="end"
+        android:fontFamily="variable-title-medium"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.01"
+        android:lineHeight="18sp"
         android:maxLines="1"
-        android:textColor="#D9FFFFFF"
-        android:textSize="16sp"
+        android:textColor="#FFFFFFFF"
+        android:textSize="14sp"
         android:visibility="gone" />
 
     <ProgressBar
