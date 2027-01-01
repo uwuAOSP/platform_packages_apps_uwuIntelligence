@@ -1,0 +1,16 @@
+<!--
+    SPDX-FileCopyrightText: The uwuAOSP Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="uwu_card_assistant_open">Open uwuAssistant for details</string>
+    <string name="uwu_card_assistant_task">A task needs your attention</string>
+    <string name="uwu_card_assistant_resume">Return to uwuAssistant</string>
+    <string name="uwu_card_assistant_calendar">Calendar reminder</string>
+    <string name="uwu_card_assistant_time">Your reminder is due</string>
+    <string name="uwu_card_assistant_rain">Rain threshold reached</string>
+    <string name="uwu_card_assistant_heat">Temperature threshold reached</string>
+    <string name="uwu_card_assistant_change">Temperature change ahead</string>
+    <string name="uwu_card_assistant_inbox">Notification summary ready</string>
+    <string name="uwu_card_assistant_unavailable">A reminder was missed</string>
+</resources>

@@ -27,6 +27,7 @@ import kotlinx.coroutines.withContext
 import org.uwuaosp.intelligence.UwUIntelligenceApp
 import org.uwuaosp.intelligence.core.model.LiveActivity
 import org.uwuaosp.intelligence.core.store.LiveActivityStore
+import org.uwuaosp.intelligence.features.smartspace.AssistantCardProvider
 import org.uwuaosp.intelligence.features.smartspace.SmartspaceAggregator
 
 /**
@@ -45,6 +46,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 UwUIntelligenceApp.instance.eventLog.record(TAG, "Signal: ${intent.action}")
+                AssistantCardProvider.requestRefresh()
                 updates.trySend(Unit)
             }
         }
@@ -68,6 +70,7 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
             }
         }
         app.activityStore.addListener(this)
+        AssistantCardProvider.requestRefresh()
 
         val filter =
             IntentFilter().apply {
@@ -76,6 +79,8 @@ class UwUSmartspaceService : SmartspaceService(), LiveActivityStore.Listener {
                 addAction(Intent.ACTION_TIME_CHANGED)
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
                 addAction(Intent.ACTION_USER_UNLOCKED)
+                addAction(Intent.ACTION_USER_PRESENT)
+                addAction(Intent.ACTION_SCREEN_OFF)
             }
         registerReceiver(systemSignalReceiver, filter, RECEIVER_NOT_EXPORTED)
         receiverRegistered = true
