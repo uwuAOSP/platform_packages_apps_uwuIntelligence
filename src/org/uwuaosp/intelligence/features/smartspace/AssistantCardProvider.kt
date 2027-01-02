@@ -16,12 +16,12 @@ import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Binder
 import android.os.Bundle
-import android.os.SystemProperties
 import android.os.UserManager
 import java.util.concurrent.Executors
 import org.uwuaosp.intelligence.R
 import org.uwuaosp.intelligence.UwUIntelligenceApp
 import org.uwuaosp.intelligence.core.model.LiveActivity
+import org.uwuaosp.intelligence.flags.Flags
 
 /**
  * A shared, redacted card for uwu Smartspace and the first-page Launcher3 pager. No assistant text,
@@ -107,7 +107,7 @@ class AssistantCardProvider : ContentProvider() {
     ): Int = throw UnsupportedOperationException()
 
     companion object {
-        internal val enabled = SystemProperties.getBoolean("ro.uwu.test_features", false)
+        internal val enabled = Flags.uwuAssistant()
         private const val ASSISTANT = "org.uwuaosp.assistant"
         private const val LAUNCHER = "com.android.launcher3"
         private const val CARD_ID = "uwu_assistant_current"

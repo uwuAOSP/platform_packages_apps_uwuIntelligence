@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The uwuAOSP Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+package: "org.uwuaosp.intelligence.flags"
+container: "system_ext"
+
+flag {
+    name: "uwu_assistant"
+    namespace: "uwu_intelligence"
+    description: "Enable uwu Assistant in Settings, Smartspace and Launcher3"
+    bug: "0"
+    is_fixed_read_only: true
+}

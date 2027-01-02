@@ -30,6 +30,7 @@ android_app {
         "kotlin-stdlib",
         "kotlinx_coroutines",
         "kotlinx_coroutines_android",
+        "uwu_intelligence_flags_lib",
     ],
 
     kotlincflags: ["-Xjvm-default=all"],
@@ -38,6 +39,18 @@ android_app {
         optimize: true,
         proguard_flags_files: ["proguard-rules.pro"],
     },
+}
+
+aconfig_declarations {
+    name: "uwu_intelligence_flags",
+    package: "org.uwuaosp.intelligence.flags",
+    container: "system_ext",
+    srcs: ["aconfig/*.aconfig"],
+}
+
+java_aconfig_library {
+    name: "uwu_intelligence_flags_lib",
+    aconfig_declarations: "uwu_intelligence_flags",
 }
 
 prebuilt_etc {
